@@ -1,0 +1,13 @@
+# Lab 4 step 05: Steganography check on galf.jpeg (dead end)
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab4
+# started: 2026-12-08T01:08:29  duration: 0.8s  exit code: 0
+# $ exiftool galf.jpeg | grep -iE 'comment|size|type'; steghide extract -sf galf.jpeg -p '' -xf galf_hidden.txt -f; cat galf_hidden.txt; echo
+
+File Size                       : 229 kB
+File Type                       : JPEG
+File Type Extension             : jpg
+MIME Type                       : image/jpeg
+Image Size                      : 1500x844
+wrote extracted data to "galf_hidden.txt".
+Move on bro, there is nothing here :)
+

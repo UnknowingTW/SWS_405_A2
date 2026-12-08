@@ -1,0 +1,9 @@
+# Step 12: Noise floor in pauses before and after the join
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_3/demo
+# started: 2026-12-08T01:25:13  duration: 0.1s  exit code: 0
+# $ for f in original questioned; do for w in "0.1 0.6" "6.2 0.7"; do set -- $w; r=$(sox Audio/${f}_work.wav -n trim $1 $2 stat 2>&1 | awk '/RMS     amp/{print $3}'); python3 -c "import math,sys;f,s,d,r=sys.argv[1:];s,d,r=float(s),float(d),float(r);print(f'{f:<11} pause {s:3.1f}-{s+d:3.1f} s   RMS {r:.4f}   = {20*math.log10(r):6.1f} dBFS')" $f $1 $2 $r; done; done
+
+original    pause 0.1-0.7 s   RMS 0.0036   =  -48.9 dBFS
+original    pause 6.2-6.9 s   RMS 0.0037   =  -48.6 dBFS
+questioned  pause 0.1-0.7 s   RMS 0.0034   =  -49.3 dBFS
+questioned  pause 6.2-6.9 s   RMS 0.0111   =  -39.1 dBFS

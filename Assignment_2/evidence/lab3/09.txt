@@ -1,0 +1,8 @@
+# Lab 3 step 09: Reverse the transformation -> first half
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab3
+# started: 2026-12-08T01:07:21  duration: 0.0s  exit code: 0
+# $ python3 ../../tools/reverse_evilscript.py d/*vip.txt*
+
+vip.txt contents : am1gd2V4M20wXGs3b2U=
+after base64 -d  : b'jm`wex3m0\\k7oe'
+after XOR 3      : inctf{0n3_h4lf

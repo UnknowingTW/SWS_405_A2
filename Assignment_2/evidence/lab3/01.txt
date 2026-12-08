@@ -1,0 +1,19 @@
+# Lab 3 step 01: imageinfo - identify the OS profile (32-bit)
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab3
+# started: 2026-12-08T01:05:32  duration: 39.9s  exit code: 0
+# $ volatility -f MemoryDump_Lab3.raw imageinfo
+
+Volatility Foundation Volatility Framework 2.6.1
+INFO    : volatility.debug    : Determining profile based on KDBG search...
+          Suggested Profile(s) : Win7SP1x86_23418, Win7SP0x86, Win7SP1x86_24000, Win7SP1x86
+                     AS Layer1 : IA32PagedMemoryPae (Kernel AS)
+                     AS Layer2 : FileAddressSpace (/home/kp/Desktop/TW-assignments/Assignment_2/work/lab3/MemoryDump_Lab3.raw)
+                      PAE type : PAE
+                           DTB : 0x185000L
+                          KDBG : 0x82742c68L
+          Number of Processors : 1
+     Image Type (Service Pack) : 1
+                KPCR for CPU 0 : 0x82743d00L
+             KUSER_SHARED_DATA : 0xffdf0000L
+           Image date and time : 2018-09-30 09:47:54 UTC+0000
+     Image local date and time : 2018-09-30 15:17:54 +0530

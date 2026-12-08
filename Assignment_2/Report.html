@@ -1,0 +1,284 @@
+<!doctype html><html><head><meta charset="utf-8"><title>SWS405 Assignment 2 - MemLabs Report</title><style>@page { size: A4; margin: 16mm 14mm 16mm 14mm; }
+body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1d1f24; }
+h1 { font-size: 24pt; margin: 40px 0 30px; line-height: 1.25; }
+h1 span { font-size: 15pt; font-weight: normal; color: #444; }
+h2 { font-size: 15pt; border-bottom: 2px solid #1d3b6e; padding-bottom: 4px; margin-top: 26px; color: #1d3b6e; }
+h2.lab { page-break-before: always; }
+h3 { font-size: 12pt; margin: 18px 0 6px; color: #2a2d34; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; background: #f1f3f6; padding: 0 3px; border-radius: 3px; word-break: break-all; }
+code.flag { background: #fff5c2; color: #5a4300; font-weight: bold; }
+code.sm { font-size: 7pt; }
+.cover { page-break-after: always; padding-top: 60px; }
+.inst { font-size: 12pt; color: #333; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 9pt; }
+th, td { border: 1px solid #c9ced6; padding: 4px 6px; vertical-align: top; text-align: left; }
+th { background: #e8ecf2; }
+table.meta { width: 60%; font-size: 11pt; } table.meta th { width: 40%; }
+table.log td:nth-child(1), table.log td:nth-child(2) { white-space: nowrap; width: 1%; }
+table.log td:nth-child(3) { width: 46%; }
+table.log code { background: none; padding: 0; font-size: 7.8pt; }
+tr.win td { background: #eaf6e8; } tr.dead td { background: #f4f4f4; color: #555; }
+.legend { font-size: 8.5pt; color: #555; }
+.win-k, .dead-k { display: inline-block; width: 10px; height: 10px; border: 1px solid #aaa; vertical-align: middle; }
+.win-k { background: #eaf6e8; } .dead-k { background: #f4f4f4; }
+caption { caption-side: top; text-align: left; font-weight: bold; padding-bottom: 4px; }
+figure { margin: 10px 0 16px; page-break-inside: avoid; }
+figure img { max-width: 100%; border: 1px solid #ccd; }
+figure.art img { max-height: 300px; max-width: 70%; }
+figcaption { font-size: 8.5pt; color: #444; margin-top: 3px; }
+.story { background: #f5f7fa; border-left: 4px solid #1d3b6e; padding: 6px 10px; }
+ul.fl li { margin: 3px 0; } .ref { font-size: 8.5pt; color: #666; }
+</style></head><body>
+<section class="cover">
+<div class="inst">Royal University of Bhutan<br>College of Science and Technology, Rinchending<br>Software Engineering Programme</div>
+<h1>SWS405 Digital Forensics<br><span>Assignment 2 - MemLabs Memory Forensics (Labs 1-5)</span></h1>
+<table class="meta">
+<tr><th>Student name</th><td>Tandin Wangchuk</td></tr>
+<tr><th>Student number</th><td>02230304</td></tr>
+<tr><th>Module tutor</th><td>Pema Thinley</td></tr>
+<tr><th>Semester</th><td>Autumn 2026</td></tr>
+<tr><th>Date</th><td>8 December 2026</td></tr>
+</table></section>
+<h2>1. Summary of flags</h2><table class="flags"><tr><th>Lab</th><th>Flag</th><th>Value</th><th>Main technique</th><th>Evidence</th></tr>
+<tr><td>1</td><td>Stage 1 (console)</td><td><code class="flag">flag{th1s_1s_th3_1st_st4g3!!}</code></td><td>consoles + base64</td><td>Fig. 1.5, 1.6</td></tr>
+<tr><td>1</td><td>Stage 2 (mspaint drawing)</td><td><code class="flag">flag{G00d_BoY_good_girL}</code></td><td>memdump + raw image render</td><td>Fig. 1.16-1.18, 1.F3</td></tr>
+<tr><td>1</td><td>Stage 3 (Important.rar)</td><td><code class="flag">flag{w3ll_3rd_stage_was_easy}</code></td><td>filescan, dumpfiles, hashdump</td><td>Fig. 1.11-1.13, 1.F1</td></tr>
+<tr><td>2</td><td>Stage 1 (environment)</td><td><code class="flag">flag{w3lc0m3_T0_$T4g3_!_Of_L4B_2}</code></td><td>envars + base64</td><td>Fig. 2.4, 2.5</td></tr>
+<tr><td>2</td><td>Stage 2 (KeePass)</td><td><code class="flag">flag{w0w_th1s_1s_Th3_SeC0nD_ST4g3_!!}</code></td><td>filescan, dumpfiles, keepassxc</td><td>Fig. 2.10-2.12, 2.F1</td></tr>
+<tr><td>2</td><td>Stage 3 (MEGA zip)</td><td><code class="flag">flag{oK_So_Now_St4g3_3_is_DoNE!!}</code></td><td>chromehistory + SHA1(Lab 1 flag)</td><td>Fig. 2.13-2.16, 2.F2</td></tr>
+<tr><td>3</td><td>Single flag (two halves)</td><td><code class="flag">inctf{0n3_h4lf_1s_n0t_3n0ugh}</code></td><td>cmdline, dumpfiles, XOR/base64, steghide</td><td>Fig. 3.9, 3.11, 3.12</td></tr>
+<tr><td>4</td><td>Single flag</td><td><code class="flag">inctf{1_is_n0t_EQu4l_7o_2_bUt_th1s_d0s3nt_m4ke_s3ns3}</code></td><td>mftparser (resident $DATA)</td><td>Fig. 4.7-4.9</td></tr>
+<tr><td>5</td><td>Stage 1 (IE history)</td><td><code class="flag">flag{!!_w3LL_d0n3_St4g3-1_0f_L4B_5_D0n3_!!}</code></td><td>iehistory + base64</td><td>Fig. 5.8, 5.9</td></tr>
+<tr><td>5</td><td>Stage 2 (RAR)</td><td><code class="flag">flag{W1th_th1s_$taGe_2_1s_c0mPL3T3_!!}</code></td><td>dumpfiles + unrar</td><td>Fig. 5.11, 5.F1</td></tr>
+</table><p>All ten flags for the five compulsory labs were recovered. Lab 6 (optional bonus) was not attempted.</p>
+<h2>2. Environment and method</h2>
+<ul>
+<li><b>Platform:</b> Kali Linux (x86_64). <b>Volatility 2.6.1</b> (Python 2) run through a small wrapper (<code>~/.local/bin/volatility</code>) that executes <code>vol.py</code> in a Docker container (<code>memlabs-vol2</code>). The <code>apt</code> package is not available on current Kali, so this is the Option B install packaged in a container. The same wrapper approach provides <code>unrar</code>, <code>steghide</code> and <code>strings</code>.</li>
+<li><b>Community plugins:</b> <code>github.com/superponible/volatility-plugins</code> cloned to <code>~/volatility-plugins</code> and loaded with <code>--plugins=</code> for <code>chromehistory</code>.</li>
+<li><b>Other tools:</b> keepassxc-cli, 7-Zip, unzip, exiftool, sha1sum, base64, Python 3 (Pillow, NumPy) for my own helper scripts in <code>tools/</code>.</li>
+<li><b>Lab images:</b> downloaded from the MemLabs GitHub README links (MEGA) and extracted with 7-Zip. Hashes were recorded before analysis (Table 1).</li>
+<li><b>Workflow:</b> for every lab I followed the Part B checklist: imageinfo &rarr; pslist/pstree &rarr; cmdscan/consoles &rarr; envars &rarr; filescan/dumpfiles &rarr; hashdump &rarr; mftparser &rarr; browser history. I skipped steps only when they clearly didn't apply, and I logged dead ends.</li>
+<li><b>Evidence capture:</b> every command was run through <code>tools/evidence.py</code>. It runs the exact command shown, saves the complete output with start time, duration and exit code to <code>evidence/labN/NN.txt</code>, and renders a labelled terminal image of that output to <code>screenshots/labN/NN.png</code>. Matching lines are highlighted. Very long outputs (e.g. pslist, mftparser) are shortened in the image, with a note pointing to the full text file.</li>
+</ul>
+<table class="hash"><caption>Table 1 - Memory images analysed</caption><tr><th>Image</th><th>Size (bytes)</th><th>MD5</th><th>SHA-256</th></tr>
+<tr><td>MemoryDump_Lab1.raw</td><td>1,073,676,288</td><td><code>b9fec1a443907d870cb32b048bda9380</code></td><td><code class="sm">88e708413898c98351d1a5a221799fc34460dfecb20e482ca5247b0b113b8cf2</code></td></tr>
+<tr><td>MemoryDump_Lab2.raw</td><td>1,073,676,288</td><td><code>ddb337936a75153822baed718851716b</code></td><td><code class="sm">33d76b29683b38875d7a49bf91c23c58a72d0e1772e89f1b5ce19c25eccb9809</code></td></tr>
+<tr><td>MemoryDump_Lab3.raw</td><td>1,048,510,464</td><td><code>ce4e7adc4efbf719888d2c87256d1da3</code></td><td><code class="sm">a43797b924f7de2629dc466f61e3c7edff1484e9ad6ac702bddd4c9d5f4be1e5</code></td></tr>
+<tr><td>MemoryDump_Lab4.raw</td><td>1,073,676,288</td><td><code>d2bc2f671bcc9281de5f73993de04df3</code></td><td><code class="sm">3c6dc1567ad62bb4a0ed21b98ed2e20673fef12f5109fce131d89fd74e292352</code></td></tr>
+<tr><td>MemoryDump_Lab5.raw</td><td>1,073,676,288</td><td><code>9dd6cb1134c9b018020bad44f27394db</code></td><td><code class="sm">08725b77ed2a447b128e12c031c17db4524f36920db791e27452b5d9165ff83a</code></td></tr>
+</table>
+<h2 class="lab">3. Lab 1 - Beginner&#x27;s Luck</h2>
+<p class="story"><b>Scenario:</b> A relative&#x27;s PC crashed while she was doing several things at once. Recover her important files and work out what she was doing. <b>Profile used:</b> <code>Win7SP1x64</code></p>
+<h3>Flags</h3><ul class="fl">
+<li>Stage 1 (console): <code class="flag">flag{th1s_1s_th3_1st_st4g3!!}</code> &nbsp;<span class="ref">(Fig. 1.5, 1.6)</span></li>
+<li>Stage 2 (mspaint drawing): <code class="flag">flag{G00d_BoY_good_girL}</code> &nbsp;<span class="ref">(Fig. 1.16-1.18, 1.F3)</span></li>
+<li>Stage 3 (Important.rar): <code class="flag">flag{w3ll_3rd_stage_was_easy}</code> &nbsp;<span class="ref">(Fig. 1.11-1.13, 1.F1)</span></li>
+</ul>
+<h3>Investigation log</h3><table class="log"><tr><th>#</th><th>Time</th><th>Command</th><th>What it showed</th></tr>
+<tr><td>1.1</td><td>01:05:32</td><td><code>volatility -f MemoryDump_Lab1.raw imageinfo</code></td><td>Profile Win7SP1x64 suggested; image captured 2019-12-11 14:38 UTC.</td></tr>
+<tr><td>1.2</td><td>01:06:14</td><td><code>volatility -f MemoryDump_Lab1.raw --profile=Win7SP1x64 pslist</code></td><td>User processes: cmd.exe (1984), mspaint.exe (2424), WinRAR.exe (1512). DumpIt.exe is the acquisition tool, not user activity.</td></tr>
+<tr><td>1.3</td><td>01:06:22</td><td><code>volatility -f MemoryDump_Lab1.raw --profile=Win7SP1x64 pstree</code></td><td>Two explorer.exe instances: PID 604 (parent of cmd, mspaint and DumpIt) and PID 2504, started 14:37, parent of WinRAR. So a second user session was active, which fits Important.rar being in Alissa Simpson&#x27;s Documents. DumpIt started last (14:37:54) and took the dump.</td></tr>
+<tr><td>1.4</td><td>01:06:31</td><td><code>volatility -f MemoryDump_Lab1.raw --profile=Win7SP1x64 cmdscan</code></td><td>cmd.exe history shows one command: St4G3$1 (a script/program name, not the output).</td></tr>
+<tr><td>1.5</td><td>01:06:41</td><td><code>volatility -f MemoryDump_Lab1.raw --profile=Win7SP1x64 consoles</code></td><td>The console screen buffer still holds the program output: a base64 string ZmxhZ3t0aDFz...</td></tr>
+<tr class="win"><td>1.6</td><td>01:06:52</td><td><code>echo ZmxhZ3t0aDFzXzFzX3RoM18xc3Rfc3Q0ZzMhIX0= | base64 -d; echo</code></td><td>Decodes to flag{th1s_1s_th3_1st_st4g3!!}. FLAG 1.</td></tr>
+<tr class="dead"><td>1.7</td><td>01:10:26</td><td><code>volatility -f MemoryDump_Lab1.raw --profile=Win7SP1x64 envars &gt; envars.txt; awk &#x27;NR&gt;2 {print $4}&#x27; envars.txt | sort | uniq -c | sort -n | head -30</code></td><td>Dead end: the rarest variable names are only Windows Defender (MpConfig_*), PROMPT and OANOCACHE - all normal. No hidden value here.</td></tr>
+<tr><td>1.8</td><td>01:07:01</td><td><code>volatility -f MemoryDump_Lab1.raw --profile=Win7SP1x64 cmdline -p 1512</code></td><td>WinRAR was opened with C:\Users\Alissa Simpson\Documents\Important.rar.</td></tr>
+<tr><td>1.9</td><td>01:07:09</td><td><code>volatility -f MemoryDump_Lab1.raw --profile=Win7SP1x64 filescan &gt; filescan.txt; grep -i important filescan.txt</code></td><td>Important.rar has FILE_OBJECTs at physical offset 0x3fa3ebc0 (and two copies).</td></tr>
+<tr><td>1.10</td><td>01:07:22</td><td><code>mkdir -p rar &amp;&amp; volatility -f MemoryDump_Lab1.raw --profile=Win7SP1x64 dumpfiles -Q 0x000000003fa3ebc0 -D rar/ &amp;&amp; cp rar/file.None.*.dat Important.rar &amp;&amp; file Important.rar</code></td><td>Extracted a valid RAR v5 archive from the cached data section.</td></tr>
+<tr><td>1.11</td><td>01:07:31</td><td><code>unrar x -p- -y Important.rar</code></td><td>Archive comment: password is the NTLM hash (uppercase) of Alissa&#x27;s account password.</td></tr>
+<tr><td>1.12</td><td>01:07:31</td><td><code>volatility -f MemoryDump_Lab1.raw --profile=Win7SP1x64 hashdump</code></td><td>NTLM hash of &quot;Alissa Simpson&quot; = f4ff64c8baac57d22f22edc681055ba6.</td></tr>
+<tr class="win"><td>1.13</td><td>01:07:42</td><td><code>unrar x -y -pF4FF64C8BAAC57D22F22EDC681055BA6 Important.rar &amp;&amp; file flag3.png</code></td><td>Uppercase hash opens the archive; flag3.png contains flag{w3ll_3rd_stage_was_easy}. FLAG 2 (stage 3).</td></tr>
+<tr><td>1.14</td><td>01:07:42</td><td><code>volatility -f MemoryDump_Lab1.raw --profile=Win7SP1x64 memdump -p 2424 -D . &amp;&amp; ls -l 2424.dmp</code></td><td>Dumped all addressable memory of mspaint.exe (PID 2424) to 2424.dmp.</td></tr>
+<tr class="dead"><td>1.15</td><td>01:07:53</td><td><code>strings -a 2424.dmp | grep -iE &#x27;flag\{|inctf\{&#x27; | head; echo &quot;[matches: $(strings -a 2424.dmp | grep -ciE &#x27;flag\{|inctf\{&#x27;)]&quot;</code></td><td>Dead end: the flag is not stored as text anywhere in mspaint memory - it was drawn, so it only exists as pixels.</td></tr>
+<tr><td>1.16</td><td>01:08:04</td><td><code>python3 ../../tools/find_canvas.py 2424.dmp</code></td><td>Found blocks that are mostly white with dark stroke pixels; autocorrelation gives a row width of 615 px.</td></tr>
+<tr><td>1.17</td><td>01:10:39</td><td><code>python3 ../../tools/render_canvas.py 2424.dmp 0x5d0000 615 700 mspaint_try1.png</code></td><td>First attempt: the handwriting is visible but cut and wrapped, because 0x5d0000 is not the start of a canvas row. Two copies of the canvas are present.</td></tr>
+<tr class="win"><td>1.18</td><td>01:10:39</td><td><code>python3 ../../tools/render_canvas.py 2424.dmp 0x6c06d8 615 300 mspaint_canvas.png</code></td><td>Moving the start 480 rows down and 150 px right (0x5a0000 + 480*2460 + 150*4 = 0x6c06d8) aligns a full copy; flipped vertically it reads flag{G00d_BoY_good_girL}. FLAG 3 (stage 2).</td></tr>
+</table><p class="legend"><span class="win-k"></span> produced a flag &nbsp; <span class="dead-k"></span> dead end (documented)</p>
+<h3>Forensic reasoning</h3>
+<p><b>Flag 1 - why <code>consoles</code> and not just <code>cmdscan</code>.</b> <code>cmdscan</code> only shows the commands a user typed. Here that was <code>St4G3$1</code>, which is just the name of a program. The flag was what that program printed on the screen. <code>consoles</code> shows the whole text that was still on the command window, including the output. The window was still open when the memory was captured, so the text was still in memory, and that is where I found the base64 string.</p>
+<p><b>Flag 3 (Important.rar) - <code>filescan</code>, <code>dumpfiles</code> and <code>hashdump</code>.</b> <code>filescan</code> searches memory for file records, so it can find a file that a program had open. <code>dumpfiles</code> then copies that file out of the part of memory where Windows keeps recently used files. That gave me the RAR archive. The archive said its password was Alissa's NTLM hash. <code>hashdump</code> reads the Windows password store (the SAM and SYSTEM registry hives) from memory and prints each user's hash. I did not need to crack anything, because the hash itself was the password.</p>
+<p><b>Flag 2 (Paint drawing) - <code>memdump</code>.</b> The drawing was never saved as a file, so <code>filescan</code> and <code>dumpfiles</code> could not find it. Searching for text with <code>strings</code> also failed, because a drawing is made of pixels, not letters. <code>memdump</code> saves all the memory used by the Paint program, and that includes the picture being drawn. When I displayed those bytes as an image 615 pixels wide and flipped it upside down (Windows stores bitmaps bottom row first), the handwritten flag appeared. This is the same as opening the dump in GIMP as "Raw image data".</p>
+
+<h3>Evidence (screenshots)</h3>
+<figure><img src="screenshots/lab1/01.png"><figcaption>Figure 1.1 - imageinfo - identify the OS profile. Full output: <code>evidence/lab1/01.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab1/02.png"><figcaption>Figure 1.2 - pslist - running processes. Full output: <code>evidence/lab1/02.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab1/03.png"><figcaption>Figure 1.3 - pstree - parent/child relationships. Full output: <code>evidence/lab1/03.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab1/04.png"><figcaption>Figure 1.4 - cmdscan - command history buffers. Full output: <code>evidence/lab1/04.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab1/05.png"><figcaption>Figure 1.5 - consoles - full console screen buffer. Full output: <code>evidence/lab1/05.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab1/06.png"><figcaption>Figure 1.6 - Decode the base64 string -&gt; FLAG 1. Full output: <code>evidence/lab1/06.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab1/07.png"><figcaption>Figure 1.7 - envars - variable names ranked by rarity (dead end). Full output: <code>evidence/lab1/07.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab1/08.png"><figcaption>Figure 1.8 - cmdline - what WinRAR had open. Full output: <code>evidence/lab1/08.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab1/09.png"><figcaption>Figure 1.9 - filescan - locate Important.rar. Full output: <code>evidence/lab1/09.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab1/10.png"><figcaption>Figure 1.10 - dumpfiles - extract Important.rar from memory. Full output: <code>evidence/lab1/10.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab1/11.png"><figcaption>Figure 1.11 - Try to open the archive (no password). Full output: <code>evidence/lab1/11.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab1/12.png"><figcaption>Figure 1.12 - hashdump - recover account NTLM hashes. Full output: <code>evidence/lab1/12.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab1/13.png"><figcaption>Figure 1.13 - Unlock Important.rar with UPPERCASE NTLM hash -&gt; FLAG 2. Full output: <code>evidence/lab1/13.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab1/14.png"><figcaption>Figure 1.14 - memdump - dump the mspaint.exe process memory. Full output: <code>evidence/lab1/14.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab1/15.png"><figcaption>Figure 1.15 - strings search of mspaint memory for a flag (dead end). Full output: <code>evidence/lab1/15.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab1/16.png"><figcaption>Figure 1.16 - Search mspaint memory for a raw bitmap canvas. Full output: <code>evidence/lab1/16.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab1/17.png"><figcaption>Figure 1.17 - First render attempt at the first candidate block (wrapped/misaligned). Full output: <code>evidence/lab1/17.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab1/18.png"><figcaption>Figure 1.18 - Re-render aligned to a row start (x-offset 150 px, 480 rows in) -&gt; FLAG 3. Full output: <code>evidence/lab1/18.txt</code></figcaption></figure>
+<figure class="art"><img src="work/lab1/flag3.png"><figcaption>Figure 1.F1 - flag3.png extracted from Important.rar (Figure 1.13)</figcaption></figure>
+<figure class="art"><img src="work/lab1/mspaint_try1.png"><figcaption>Figure 1.F2 - First render attempt - misaligned (Figure 1.17)</figcaption></figure>
+<figure class="art"><img src="work/lab1/mspaint_canvas.png"><figcaption>Figure 1.F3 - mspaint canvas rendered from raw process memory, aligned and flipped (Figure 1.18)</figcaption></figure>
+<h2 class="lab">4. Lab 2 - A New World</h2>
+<p class="story"><b>Scenario:</b> A Windows 7 image with an active password manager (KeePass) and browser (Chrome) session. Three flags; one needs a flag from Lab 1. <b>Profile used:</b> <code>Win7SP1x64</code></p>
+<h3>Flags</h3><ul class="fl">
+<li>Stage 1 (environment): <code class="flag">flag{w3lc0m3_T0_$T4g3_!_Of_L4B_2}</code> &nbsp;<span class="ref">(Fig. 2.4, 2.5)</span></li>
+<li>Stage 2 (KeePass): <code class="flag">flag{w0w_th1s_1s_Th3_SeC0nD_ST4g3_!!}</code> &nbsp;<span class="ref">(Fig. 2.10-2.12, 2.F1)</span></li>
+<li>Stage 3 (MEGA zip): <code class="flag">flag{oK_So_Now_St4g3_3_is_DoNE!!}</code> &nbsp;<span class="ref">(Fig. 2.13-2.16, 2.F2)</span></li>
+</ul>
+<h3>Investigation log</h3><table class="log"><tr><th>#</th><th>Time</th><th>Command</th><th>What it showed</th></tr>
+<tr><td>2.1</td><td>01:08:09</td><td><code>volatility -f MemoryDump_Lab2.raw imageinfo</code></td><td>Profile Win7SP1x64; image time 2019-12-14 10:38 UTC.</td></tr>
+<tr><td>2.2</td><td>01:08:38</td><td><code>volatility -f MemoryDump_Lab2.raw --profile=Win7SP1x64 pslist</code></td><td>chrome.exe (several), KeePass.exe (3008) and notepad.exe (3260) are the interesting user processes.</td></tr>
+<tr class="dead"><td>2.3</td><td>01:08:46</td><td><code>volatility -f MemoryDump_Lab2.raw --profile=Win7SP1x64 cmdscan ; volatility -f MemoryDump_Lab2.raw --profile=Win7SP1x64 consoles</code></td><td>Dead end: cmd.exe history has one entry, &quot;Nothing here kids :)&quot; - a deliberate taunt. The other console is DumpIt.</td></tr>
+<tr><td>2.4</td><td>01:09:07</td><td><code>volatility -f MemoryDump_Lab2.raw --profile=Win7SP1x64 envars | grep -i NEW_TMP | head -8</code></td><td>Every process inherits NEW_TMP = C:\Windows\ZmxhZ3t3M2xj... - a base64 string disguised as a path.</td></tr>
+<tr class="win"><td>2.5</td><td>01:09:20</td><td><code>echo ZmxhZ3t3M2xjMG0zX1QwXyRUNGczXyFfT2ZfTDRCXzJ9 | base64 -d; echo</code></td><td>Decodes to flag{w3lc0m3_T0_$T4g3_!_Of_L4B_2}. FLAG 1.</td></tr>
+<tr><td>2.6</td><td>01:09:20</td><td><code>volatility -f MemoryDump_Lab2.raw --profile=Win7SP1x64 cmdline -p 3008,3260</code></td><td>KeePass.exe (3008) was launched with C:\Users\SmartNet\Secrets\Hidden.kdbx, and notepad.exe (3260) was also pointed at the same .kdbx file.</td></tr>
+<tr><td>2.7</td><td>01:09:29</td><td><code>volatility -f MemoryDump_Lab2.raw --profile=Win7SP1x64 filescan &gt; filescan.txt; grep -iE &#x27;kdbx|password&#x27; filescan.txt</code></td><td>Hidden.kdbx in C:\Users\SmartNet\Secrets and Password.png in Alissa&#x27;s Pictures.</td></tr>
+<tr><td>2.8</td><td>01:09:44</td><td><code>mkdir -p kdbx &amp;&amp; volatility -f MemoryDump_Lab2.raw --profile=Win7SP1x64 dumpfiles -Q 0x000000003fb112a0 -D kdbx/ &amp;&amp; cp kdbx/file.None.*.dat Hidden.kdbx &amp;&amp; file Hidden.kdbx</code></td><td>Hidden.kdbx extracted; file identifies it as a KeePass 2.x database.</td></tr>
+<tr><td>2.9</td><td>01:09:52</td><td><code>volatility -f MemoryDump_Lab2.raw --profile=Win7SP1x64 hashdump</code></td><td>Windows hashes do not open the database - KeePass uses its own master password.</td></tr>
+<tr><td>2.10</td><td>01:10:03</td><td><code>mkdir -p png &amp;&amp; volatility -f MemoryDump_Lab2.raw --profile=Win7SP1x64 dumpfiles -Q 0x000000003fce1c70 -D png/ &amp;&amp; cp png/file.None.*.dat Password.png &amp;&amp; file Password.png</code></td><td>Password.png extracted; the bottom-right corner reads &quot;Psst!! password is P4SSw0rd_123&quot;.</td></tr>
+<tr><td>2.11</td><td>01:10:11</td><td><code>echo &#x27;P4SSw0rd_123&#x27; | keepassxc-cli ls -R Hidden.kdbx</code></td><td>Master password works; database has a Recycle Bin group with an entry called &quot;Sabka Baap&quot;.</td></tr>
+<tr class="win"><td>2.12</td><td>01:10:11</td><td><code>echo &#x27;P4SSw0rd_123&#x27; | keepassxc-cli show -s Hidden.kdbx &#x27;Recycle Bin/Sabka Baap&#x27;</code></td><td>Deleted entry&#x27;s password field is flag{w0w_th1s_1s_Th3_SeC0nD_ST4g3_!!}. FLAG 2.</td></tr>
+<tr><td>2.13</td><td>01:10:11</td><td><code>volatility --plugins=$HOME/volatility-plugins -f MemoryDump_Lab2.raw --profile=Win7SP1x64 chromehistory &gt; chromehistory.txt; head -4 chromehistory.txt; grep -iE &quot;mega|drive&quot; chromehistory.txt</code></td><td>Chrome history contains a MEGA folder link https://mega.nz/#F!TrgSQQTS!H0ZrUzF0B-ZKNM3y9E76lg.</td></tr>
+<tr><td>2.14</td><td>01:10:22</td><td><code>ls -l Important.zip; unzip -z Important.zip</code></td><td>Downloaded Important.zip from that MEGA folder; its comment gives the password rule.</td></tr>
+<tr><td>2.15</td><td>01:10:22</td><td><code>echo -n &#x27;flag{w3ll_3rd_stage_was_easy}&#x27; | sha1sum</code></td><td>SHA1 of the Lab 1 stage-3 flag, lowercase hex = 6045dd90029719a039fd2d2ebcca718439dd100a.</td></tr>
+<tr class="win"><td>2.16</td><td>01:10:44</td><td><code>7z x -y -p6045dd90029719a039fd2d2ebcca718439dd100a Important.zip &amp;&amp; file Important.png</code></td><td>unzip first failed (&quot;unsupported compression method 99&quot; = AES encryption), so I used 7-Zip with the same password. Important.png shows flag{oK_So_Now_St4g3_3_is_DoNE!!}. FLAG 3.</td></tr>
+</table><p class="legend"><span class="win-k"></span> produced a flag &nbsp; <span class="dead-k"></span> dead end (documented)</p>
+<h3>Forensic reasoning</h3>
+<p><b>Flag 1 - <code>envars</code>.</b> Every Windows program gets its own copy of the system settings called environment variables. <code>envars</code> prints these for each program. One variable, <code>NEW_TMP</code>, looked like a folder path, but the part after <code>C:&#92;Windows&#92;</code> was really a base64 string. It appeared in every program, which shows it was set for the whole system. Decoding it gave the flag.</p>
+<p><b>Flag 2 - the KeePass database.</b> <code>cmdline</code> showed that KeePass had been opened with <code>Hidden.kdbx</code>. <code>filescan</code> found where that file was in memory and <code>dumpfiles</code> copied it out. <code>hashdump</code> did not help here, because the KeePass master password is not the same as a Windows login password. The master password was written on another file in memory, <code>Password.png</code>. Inside the database the flag was in the <b>Recycle Bin</b> folder. KeePass does not delete entries straight away; it moves them to the Recycle Bin, so "deleted" data is still there.</p>
+<p><b>Flag 3 - how I made the zip password.</b> The community plugin <code>chromehistory</code> shows the websites visited in Chrome. One of them was a MEGA link, and from it I downloaded <code>Important.zip</code>. The zip's note said: <i>"Password is SHA1(stage-3-FLAG) from Lab-1. Password is in lowercase."</i> So I took the Lab 1 stage-3 flag exactly as it is, <code>flag{w3ll_3rd_stage_was_easy}</code>, with no extra newline (<code>echo -n</code>). I hashed it with <b>SHA-1</b> and used the result in <b>lowercase</b>: <code>6045dd90029719a039fd2d2ebcca718439dd100a</code>. That opened the zip.</p>
+
+<h3>Evidence (screenshots)</h3>
+<figure><img src="screenshots/lab2/01.png"><figcaption>Figure 2.1 - imageinfo - identify the OS profile. Full output: <code>evidence/lab2/01.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab2/02.png"><figcaption>Figure 2.2 - pslist - running processes. Full output: <code>evidence/lab2/02.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab2/03.png"><figcaption>Figure 2.3 - cmdscan / consoles - terminal activity (dead end). Full output: <code>evidence/lab2/03.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab2/04.png"><figcaption>Figure 2.4 - envars - custom NEW_TMP variable. Full output: <code>evidence/lab2/04.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab2/05.png"><figcaption>Figure 2.5 - Decode NEW_TMP value -&gt; FLAG 1. Full output: <code>evidence/lab2/05.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab2/06.png"><figcaption>Figure 2.6 - cmdline - KeePass opened Hidden.kdbx. Full output: <code>evidence/lab2/06.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab2/07.png"><figcaption>Figure 2.7 - filescan - database and password image. Full output: <code>evidence/lab2/07.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab2/08.png"><figcaption>Figure 2.8 - dumpfiles - extract Hidden.kdbx. Full output: <code>evidence/lab2/08.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab2/09.png"><figcaption>Figure 2.9 - hashdump - account hashes (not the KeePass master password). Full output: <code>evidence/lab2/09.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab2/10.png"><figcaption>Figure 2.10 - dumpfiles - extract Password.png. Full output: <code>evidence/lab2/10.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab2/11.png"><figcaption>Figure 2.11 - Open Hidden.kdbx with master password P4SSw0rd_123. Full output: <code>evidence/lab2/11.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab2/12.png"><figcaption>Figure 2.12 - Recycle Bin entry &quot;Sabka Baap&quot; -&gt; FLAG 2. Full output: <code>evidence/lab2/12.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab2/13.png"><figcaption>Figure 2.13 - chromehistory (community plugin) - visited URLs. Full output: <code>evidence/lab2/13.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab2/14.png"><figcaption>Figure 2.14 - Downloaded MEGA file - read the zip comment. Full output: <code>evidence/lab2/14.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab2/15.png"><figcaption>Figure 2.15 - Derive password: SHA1 of Lab 1 stage-3 flag (lowercase hex). Full output: <code>evidence/lab2/15.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab2/16.png"><figcaption>Figure 2.16 - Unzip Important.zip -&gt; FLAG 3. Full output: <code>evidence/lab2/16.txt</code></figcaption></figure>
+<figure class="art"><img src="work/lab2/Password.png"><figcaption>Figure 2.F1 - Password.png recovered with dumpfiles - the master password is in the bottom-right corner (Figure 2.10)</figcaption></figure>
+<figure class="art"><img src="work/lab2/Important.png"><figcaption>Figure 2.F2 - Important.png extracted from the MEGA zip (Figure 2.16)</figcaption></figure>
+<h2 class="lab">5. Lab 3 - The Evil&#x27;s Den</h2>
+<p class="story"><b>Scenario:</b> A malicious script encrypted a secret. One flag split into two halves; the first half unlocks the second. Note-2 says the first half is the key to the second. <b>Profile used:</b> <code>Win7SP1x86_23418</code></p>
+<h3>Flags</h3><ul class="fl">
+<li>Single flag (two halves): <code class="flag">inctf{0n3_h4lf_1s_n0t_3n0ugh}</code> &nbsp;<span class="ref">(Fig. 3.9, 3.11, 3.12)</span></li>
+</ul>
+<h3>Investigation log</h3><table class="log"><tr><th>#</th><th>Time</th><th>Command</th><th>What it showed</th></tr>
+<tr><td>3.1</td><td>01:05:32</td><td><code>volatility -f MemoryDump_Lab3.raw imageinfo</code></td><td>This image is 32-bit: profile Win7SP1x86_23418.</td></tr>
+<tr><td>3.2</td><td>01:06:12</td><td><code>volatility -f MemoryDump_Lab3.raw --profile=Win7SP1x86_23418 pslist</code></td><td>Two notepad.exe processes (3736, 3432) started seconds apart under explorer.</td></tr>
+<tr class="dead"><td>3.3</td><td>01:06:21</td><td><code>volatility -f MemoryDump_Lab3.raw --profile=Win7SP1x86_23418 cmdscan ; volatility -f MemoryDump_Lab3.raw --profile=Win7SP1x86_23418 consoles</code></td><td>Dead end: the only console is DumpIt&#x27;s, and its history buffer holds unreadable residue, not user commands.</td></tr>
+<tr><td>3.4</td><td>01:06:41</td><td><code>volatility -f MemoryDump_Lab3.raw --profile=Win7SP1x86_23418 cmdline | grep -iA1 notepad</code></td><td>Notepad had evilscript.py and vip.txt open from C:\Users\hello\Desktop.</td></tr>
+<tr><td>3.5</td><td>01:06:50</td><td><code>volatility -f MemoryDump_Lab3.raw --profile=Win7SP1x86_23418 filescan &gt; filescan.txt; grep -iE &#x27;evilscript|vip\.txt|\.jpe?g&#x27; filescan.txt | grep -viE &#x27;Windows\\|Python27|Program Files&#x27;</code></td><td>Found evilscript.py.py, vip.txt and suspision1.jpeg on the Desktop; the other .jpg files are system/Python files.</td></tr>
+<tr><td>3.6</td><td>01:07:13</td><td><code>mkdir -p d &amp;&amp; volatility -f MemoryDump_Lab3.raw --profile=Win7SP1x86_23418 dumpfiles -Q 0x000000003de1b5f0,0x000000003e727e50 -D d/ -n &amp;&amp; ls d/</code></td><td>Both files extracted with their original names (-n).</td></tr>
+<tr><td>3.7</td><td>01:07:21</td><td><code>tr -d &#x27;\000&#x27; &lt; d/*evilscript.py.py*</code></td><td>Script XORs each character of argv[1] with 3, base64-encodes it and writes vip.txt.</td></tr>
+<tr><td>3.8</td><td>01:07:21</td><td><code>tr -d &#x27;\000&#x27; &lt; d/*vip.txt*; echo</code></td><td>vip.txt = am1gd2V4M20wXGs3b2U=</td></tr>
+<tr><td>3.9</td><td>01:07:21</td><td><code>python3 ../../tools/reverse_evilscript.py d/*vip.txt*</code></td><td>base64-decode then XOR with 3 gives the first half: inctf{0n3_h4lf</td></tr>
+<tr><td>3.10</td><td>01:07:21</td><td><code>mkdir -p j &amp;&amp; volatility -f MemoryDump_Lab3.raw --profile=Win7SP1x86_23418 dumpfiles -Q 0x0000000004f34148 -D j/ &amp;&amp; cp j/file.None.*.dat suspision1.jpeg &amp;&amp; file suspision1.jpeg</code></td><td>suspision1.jpeg extracted (256x197 JPEG) - the misspelt name stands out.</td></tr>
+<tr><td>3.11</td><td>01:07:29</td><td><code>steghide extract -sf suspision1.jpeg -p &#x27;inctf{0n3_h4lf&#x27; -xf secret.txt -f &amp;&amp; cat secret.txt; echo</code></td><td>Using the first half as the steghide passphrase extracts the second half: _1s_n0t_3n0ugh}</td></tr>
+<tr><td>3.12</td><td>01:07:29</td><td><code>echo &quot;inctf{0n3_h4lf$(cat secret.txt)&quot;</code></td><td>Complete flag: inctf{0n3_h4lf_1s_n0t_3n0ugh}.</td></tr>
+</table><p class="legend"><span class="win-k"></span> produced a flag &nbsp; <span class="dead-k"></span> dead end (documented)</p>
+<h3>Forensic reasoning</h3>
+<p><b>What evilscript.py does (Figure 3.7).</b> The script takes a secret message. For each character it does an XOR with the number 3 (<code>ord(c) ^ 3</code>), which changes each letter into a different one. Then it encodes the result in base64 and saves it to <code>vip.txt</code>. In short: <code>vip.txt = base64( secret XOR 3 )</code>.</p>
+<p><b>How I reversed it (Figure 3.9, <code>tools/reverse_evilscript.py</code>).</b> I did the steps backwards. First I base64-decoded <code>am1gd2V4M20wXGs3b2U=</code>. Then I did XOR 3 again on every byte. Doing XOR with the same number twice gives back the original, because <code>(c ^ 3) ^ 3 = c</code>. The result was <code>inctf{0n3_h4lf</code>. For example, <code>'j'</code> is 0x6a, and 0x6a XOR 3 = 0x69, which is <code>'i'</code>.</p>
+<p><b>The second half.</b> I started with <code>cmdline</code> because it shows how each program was opened. Notepad's command line includes the file it opened, so it led straight to the script and its output. Then <code>filescan</code> for picture files on the Desktop found <code>suspision1.jpeg</code>, which stood out because of its odd name. The lab's Note-2 says the first half is needed for the second half, so I used <code>inctf{0n3_h4lf</code> as the steghide password. It gave me <code>_1s_n0t_3n0ugh}</code>.</p>
+
+<h3>Evidence (screenshots)</h3>
+<figure><img src="screenshots/lab3/01.png"><figcaption>Figure 3.1 - imageinfo - identify the OS profile (32-bit). Full output: <code>evidence/lab3/01.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab3/02.png"><figcaption>Figure 3.2 - pslist - running processes. Full output: <code>evidence/lab3/02.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab3/03.png"><figcaption>Figure 3.3 - cmdscan / consoles (dead end). Full output: <code>evidence/lab3/03.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab3/04.png"><figcaption>Figure 3.4 - cmdline - files opened in notepad. Full output: <code>evidence/lab3/04.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab3/05.png"><figcaption>Figure 3.5 - filescan - locate script, output and images. Full output: <code>evidence/lab3/05.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab3/06.png"><figcaption>Figure 3.6 - dumpfiles - extract evilscript.py and vip.txt. Full output: <code>evidence/lab3/06.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab3/07.png"><figcaption>Figure 3.7 - Read the malicious script. Full output: <code>evidence/lab3/07.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab3/08.png"><figcaption>Figure 3.8 - Read its output (vip.txt). Full output: <code>evidence/lab3/08.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab3/09.png"><figcaption>Figure 3.9 - Reverse the transformation -&gt; first half. Full output: <code>evidence/lab3/09.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab3/10.png"><figcaption>Figure 3.10 - dumpfiles - extract the out-of-place image suspision1.jpeg. Full output: <code>evidence/lab3/10.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab3/11.png"><figcaption>Figure 3.11 - steghide with first half as passphrase -&gt; second half. Full output: <code>evidence/lab3/11.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab3/12.png"><figcaption>Figure 3.12 - Join the two halves -&gt; FLAG. Full output: <code>evidence/lab3/12.txt</code></figcaption></figure>
+<h2 class="lab">6. Lab 4 - Obsession</h2>
+<p class="story"><b>Scenario:</b> Several desktop files, at least one deleted. One flag. <b>Profile used:</b> <code>Win7SP1x64</code></p>
+<h3>Flags</h3><ul class="fl">
+<li>Single flag: <code class="flag">inctf{1_is_n0t_EQu4l_7o_2_bUt_th1s_d0s3nt_m4ke_s3ns3}</code> &nbsp;<span class="ref">(Fig. 4.7-4.9)</span></li>
+</ul>
+<h3>Investigation log</h3><table class="log"><tr><th>#</th><th>Time</th><th>Command</th><th>What it showed</th></tr>
+<tr><td>4.1</td><td>01:07:29</td><td><code>volatility -f MemoryDump_Lab4.raw imageinfo</code></td><td>Profile Win7SP1x64; image captured 2019-06-29.</td></tr>
+<tr><td>4.2</td><td>01:08:00</td><td><code>volatility -f MemoryDump_Lab4.raw --profile=Win7SP1x64 pslist</code></td><td>Nothing obviously malicious - explorer, StikyNot, DumpIt, normal services.</td></tr>
+<tr><td>4.3</td><td>01:08:09</td><td><code>volatility -f MemoryDump_Lab4.raw --profile=Win7SP1x64 filescan &gt; filescan.txt; grep -i &#x27;Desktop\\&#x27; filescan.txt | grep -v desktop.ini</code></td><td>Desktop files: galf.jpeg and Screenshot1.png (user eminem) and Important.txt (user SlimShady).</td></tr>
+<tr><td>4.4</td><td>01:08:21</td><td><code>mkdir -p g &amp;&amp; volatility -f MemoryDump_Lab4.raw --profile=Win7SP1x64 dumpfiles -Q 0x000000003e8ad250 -D g/ &amp;&amp; cp g/file.None.*.dat galf.jpeg &amp;&amp; file galf.jpeg</code></td><td>galf.jpeg (&quot;flag&quot; backwards) extracted as a 1500x844 JPEG.</td></tr>
+<tr class="dead"><td>4.5</td><td>01:08:29</td><td><code>exiftool galf.jpeg | grep -iE &#x27;comment|size|type&#x27;; steghide extract -sf galf.jpeg -p &#x27;&#x27; -xf galf_hidden.txt -f; cat galf_hidden.txt; echo</code></td><td>Dead end: steghide with an empty passphrase gives &quot;Move on bro, there is nothing here :)&quot;. A deliberate decoy.</td></tr>
+<tr><td>4.6</td><td>01:08:30</td><td><code>mkdir -p t &amp;&amp; volatility -f MemoryDump_Lab4.raw --profile=Win7SP1x64 dumpfiles -Q 0x000000003fc398d0 -D t/; echo &quot;--- files written:&quot;; ls -l t/</code></td><td>dumpfiles finds a DataSectionObject pointer for Important.txt but writes 0 bytes - none of its cached pages are still resident.</td></tr>
+<tr><td>4.7</td><td>01:08:38</td><td><code>volatility -f MemoryDump_Lab4.raw --profile=Win7SP1x64 mftparser &gt; mftparser.txt; grep -n &quot;Important.txt&quot; mftparser.txt</code></td><td>mftparser finds MFT record 60583 for Users\SlimShady\Desktop\Important.txt.</td></tr>
+<tr><td>4.8</td><td>01:09:06</td><td><code>grep -B22 -A20 &#x27;SlimShady.Desktop.Important.txt$&#x27; mftparser.txt | sed -n &#x27;/MFT entry found/,$p&#x27;</code></td><td>The record&#x27;s $DATA attribute is resident - the file content is inside the MFT entry itself.</td></tr>
+<tr class="win"><td>4.9</td><td>01:09:06</td><td><code>python3 ../../tools/mft_data.py mftparser.txt Important.txt</code></td><td>Removing the CR/LF padding gives inctf{1_is_n0t_EQu4l_7o_2_bUt_th1s_d0s3nt_m4ke_s3ns3}. FLAG.</td></tr>
+</table><p class="legend"><span class="win-k"></span> produced a flag &nbsp; <span class="dead-k"></span> dead end (documented)</p>
+<h3>Forensic reasoning</h3>
+<p><b>The image dead end.</b> <code>galf.jpeg</code> is "flag" spelled backwards, so I checked it first with exiftool and steghide. It only said "Move on bro, there is nothing here :)". I still wrote it in my log. Recording a dead end shows that I checked the obvious lead and ruled it out, so another investigator does not have to repeat it, and my record of what I did stays complete.</p>
+<p><b>Why <code>dumpfiles</code> failed but <code>mftparser</code> worked.</b> <code>filescan</code> still listed <code>Important.txt</code>, because the file's record was still in memory. But <code>dumpfiles</code> does not read the hard disk. It can only copy a file's contents if Windows still has them cached in memory. Here <code>dumpfiles</code> found the file's record (Figure 4.6) but saved nothing, because the file had been deleted and its contents were no longer in memory. So a file appearing in a list does not mean its contents can be recovered. <code>mftparser</code> works differently. It looks for the NTFS Master File Table (MFT) entries in memory. Each MFT entry is a small record about one file. When a file is very small (under about 700 bytes), NTFS stores its contents <b>inside</b> the MFT entry itself. This is called a <b>resident</b> file. Important.txt was small enough, so its full text was inside the MFT entry, even after the file was deleted. The text had extra line breaks between the characters, and after removing them I had the flag.</p>
+
+<h3>Evidence (screenshots)</h3>
+<figure><img src="screenshots/lab4/01.png"><figcaption>Figure 4.1 - imageinfo - identify the OS profile. Full output: <code>evidence/lab4/01.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab4/02.png"><figcaption>Figure 4.2 - pslist - running processes. Full output: <code>evidence/lab4/02.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab4/03.png"><figcaption>Figure 4.3 - filescan - files on users&#x27; Desktops. Full output: <code>evidence/lab4/03.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab4/04.png"><figcaption>Figure 4.4 - dumpfiles - extract galf.jpeg (suspicious image). Full output: <code>evidence/lab4/04.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab4/05.png"><figcaption>Figure 4.5 - Steganography check on galf.jpeg (dead end). Full output: <code>evidence/lab4/05.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab4/06.png"><figcaption>Figure 4.6 - dumpfiles - try to extract Important.txt (fails). Full output: <code>evidence/lab4/06.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab4/07.png"><figcaption>Figure 4.7 - mftparser - parse resident MFT records. Full output: <code>evidence/lab4/07.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab4/08.png"><figcaption>Figure 4.8 - MFT record for Important.txt with resident $DATA. Full output: <code>evidence/lab4/08.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab4/09.png"><figcaption>Figure 4.9 - Rebuild $DATA and strip CR/LF -&gt; FLAG. Full output: <code>evidence/lab4/09.txt</code></figcaption></figure>
+<h2 class="lab">7. Lab 5 - Black Tuesday</h2>
+<p class="story"><b>Scenario:</b> An archive manager was in use. Two flags; the first unlocks the second. <b>Profile used:</b> <code>Win7SP1x64</code></p>
+<h3>Flags</h3><ul class="fl">
+<li>Stage 1 (IE history): <code class="flag">flag{!!_w3LL_d0n3_St4g3-1_0f_L4B_5_D0n3_!!}</code> &nbsp;<span class="ref">(Fig. 5.8, 5.9)</span></li>
+<li>Stage 2 (RAR): <code class="flag">flag{W1th_th1s_$taGe_2_1s_c0mPL3T3_!!}</code> &nbsp;<span class="ref">(Fig. 5.11, 5.F1)</span></li>
+</ul>
+<h3>Investigation log</h3><table class="log"><tr><th>#</th><th>Time</th><th>Command</th><th>What it showed</th></tr>
+<tr><td>5.1</td><td>01:09:07</td><td><code>volatility -f MemoryDump_Lab5.raw imageinfo</code></td><td>Profile Win7SP1x64; image time 2019-12-20.</td></tr>
+<tr><td>5.2</td><td>01:09:37</td><td><code>volatility -f MemoryDump_Lab5.raw --profile=Win7SP1x64 pslist</code></td><td>WinRAR.exe (2924), notepad.exe and three 32-bit (WoW64) NOTEPAD.EXE processes. Nothing here identifies a flag on its own, so I widened the search.</td></tr>
+<tr><td>5.3</td><td>01:09:45</td><td><code>volatility -f MemoryDump_Lab5.raw --profile=Win7SP1x64 cmdline -p 2924</code></td><td>WinRAR opened C:\Users\SmartNet\Documents\SW1wb3J0YW50.rar.</td></tr>
+<tr><td>5.4</td><td>01:09:54</td><td><code>volatility -f MemoryDump_Lab5.raw --profile=Win7SP1x64 filescan &gt; filescan.txt; grep -iE &#x27;\.rar&#x27; filescan.txt</code></td><td>Archive located at offset 0x3eed56f0.</td></tr>
+<tr><td>5.5</td><td>01:10:08</td><td><code>mkdir -p r &amp;&amp; volatility -f MemoryDump_Lab5.raw --profile=Win7SP1x64 dumpfiles -Q 0x000000003eed56f0 -D r/ &amp;&amp; cp r/file.None.*.dat SW1wb3J0YW50.rar &amp;&amp; file SW1wb3J0YW50.rar; echo -n SW1wb3J0YW50 | base64 -d; echo</code></td><td>Extracted a RAR archive; the name itself is base64 for &quot;Important&quot;.</td></tr>
+<tr><td>5.6</td><td>01:10:16</td><td><code>unrar x -p- -y SW1wb3J0YW50.rar</code></td><td>Archive contents are encrypted - a password is needed. No brute force attempted.</td></tr>
+<tr class="dead"><td>5.7</td><td>01:10:16</td><td><code>volatility --plugins=$HOME/volatility-plugins -f MemoryDump_Lab5.raw --profile=Win7SP1x64 chromehistory 2&gt;&amp;1 | tail -5</code></td><td>Dead end: chromehistory finds nothing - Chrome was not used on this machine.</td></tr>
+<tr><td>5.8</td><td>01:10:26</td><td><code>volatility -f MemoryDump_Lab5.raw --profile=Win7SP1x64 iehistory &gt; iehistory.txt; grep -iE &quot;Location&quot; iehistory.txt | grep -iE &quot;\.bmp|\.rar&quot; | sort -u</code></td><td>IE/WinINet history shows .bmp files whose names are long base64 strings (two variants).</td></tr>
+<tr class="win"><td>5.9</td><td>01:10:49</td><td><code>for s in ZmxhZ3shIV93M0xMX2QwbjNfU3Q0ZzMtMV8wZl9MNEJfM19EMG4zXyEhfQ ZmxhZ3shIV93M0xMX2QwbjNfU3Q0ZzMtMV8wZl9MNEJfNV9EMG4zXyEhfQ; do echo &quot;$s==&quot; | base64 -d 2&gt;/dev/null; echo; done</code></td><td>They decode to flags for &quot;L4B_3&quot; and &quot;L4B_5&quot;. The Lab 5 one is FLAG 1: flag{!!_w3LL_d0n3_St4g3-1_0f_L4B_5_D0n3_!!}.</td></tr>
+<tr class="dead"><td>5.10</td><td>01:10:49</td><td><code>unrar x -y -p&#x27;flag{!!_w3LL_d0n3_St4g3-1_0f_L4B_3_D0n3_!!}&#x27; SW1wb3J0YW50.rar</code></td><td>Dead end: the L4B_3 variant is rejected as the password (a decoy).</td></tr>
+<tr class="win"><td>5.11</td><td>01:10:49</td><td><code>unrar x -y -p&#x27;flag{!!_w3LL_d0n3_St4g3-1_0f_L4B_5_D0n3_!!}&#x27; SW1wb3J0YW50.rar &amp;&amp; file Stage2.png</code></td><td>The L4B_5 flag opens the archive; Stage2.png shows flag{W1th_th1s_$taGe_2_1s_c0mPL3T3_!!}. FLAG 2.</td></tr>
+</table><p class="legend"><span class="win-k"></span> produced a flag &nbsp; <span class="dead-k"></span> dead end (documented)</p>
+<h3>Forensic reasoning</h3>
+<p><b>Browser history plugin.</b> I used the built-in <code>iehistory</code> plugin because this computer used Internet Explorer, not Chrome. <code>chromehistory</code> found nothing (Figure 5.7). <code>iehistory</code> reads Internet Explorer's history records, which also list files opened through Windows Explorer, so they showed the pictures the user had opened.</p>
+<p><b>Reasoning.</b> The process list did not show anything suspicious, so I looked at the browser history next. It listed two <code>.bmp</code> files with very long, random-looking names. They were base64, and decoding them gave two almost identical flags, one for "L4B_3" and one for "L4B_5". The L4B_3 one did not open the archive (it was a trap). The L4B_5 one did. The archive's own name, <code>SW1wb3J0YW50</code>, is also base64 for "Important".</p>
+
+<h3>Evidence (screenshots)</h3>
+<figure><img src="screenshots/lab5/01.png"><figcaption>Figure 5.1 - imageinfo - identify the OS profile. Full output: <code>evidence/lab5/01.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab5/02.png"><figcaption>Figure 5.2 - pslist - running processes. Full output: <code>evidence/lab5/02.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab5/03.png"><figcaption>Figure 5.3 - cmdline - what WinRAR had open. Full output: <code>evidence/lab5/03.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab5/04.png"><figcaption>Figure 5.4 - filescan - locate the archive. Full output: <code>evidence/lab5/04.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab5/05.png"><figcaption>Figure 5.5 - dumpfiles - extract SW1wb3J0YW50.rar. Full output: <code>evidence/lab5/05.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab5/06.png"><figcaption>Figure 5.6 - Try to open the archive (password required). Full output: <code>evidence/lab5/06.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab5/07.png"><figcaption>Figure 5.7 - chromehistory - wrong browser for this image (dead end). Full output: <code>evidence/lab5/07.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab5/08.png"><figcaption>Figure 5.8 - iehistory - Internet Explorer / WinINet history. Full output: <code>evidence/lab5/08.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab5/09.png"><figcaption>Figure 5.9 - Decode the long base64 filenames -&gt; FLAG 1. Full output: <code>evidence/lab5/09.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab5/10.png"><figcaption>Figure 5.10 - Wrong (Lab 3) variant as password (dead end). Full output: <code>evidence/lab5/10.txt</code></figcaption></figure>
+<figure><img src="screenshots/lab5/11.png"><figcaption>Figure 5.11 - Correct Lab 5 flag as password -&gt; FLAG 2. Full output: <code>evidence/lab5/11.txt</code></figcaption></figure>
+<figure class="art"><img src="work/lab5/Stage2.png"><figcaption>Figure 5.F1 - Stage2.png extracted from SW1wb3J0YW50.rar with the stage-1 flag (Figure 5.11)</figcaption></figure>
+<h2>8. Lab 6 (optional bonus)</h2><p>Not attempted.</p>
+<h2>9. Deliverables in this folder</h2>
+<ul><li><code>Report.pdf</code> / <code>Report.html</code> - this report.</li>
+<li><code>Investigation_Log.md</code> - every command in the order it was run, with timestamps.</li>
+<li><code>evidence/labN/NN.txt</code> - complete raw output of each command; <code>evidence/image_hashes.txt</code>.</li>
+<li><code>screenshots/labN/NN.png</code> - labelled screenshots referenced as Figure N.NN.</li>
+<li><code>work/labN/</code> - extracted artifacts (archives, images, KeePass DB, dumps).</li>
+<li><code>tools/</code> - my helper scripts (evidence runner, evilscript reverser, MFT data decoder, canvas finder/renderer).</li></ul>
+</body></html>

@@ -1,0 +1,30 @@
+@page { size: A4; margin: 16mm 14mm 16mm 14mm; }
+body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1d1f24; }
+h1 { font-size: 24pt; margin: 40px 0 30px; line-height: 1.25; }
+h1 span { font-size: 15pt; font-weight: normal; color: #444; }
+h2 { font-size: 15pt; border-bottom: 2px solid #1d3b6e; padding-bottom: 4px; margin-top: 26px; color: #1d3b6e; }
+h2.lab { page-break-before: always; }
+h3 { font-size: 12pt; margin: 18px 0 6px; color: #2a2d34; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; background: #f1f3f6; padding: 0 3px; border-radius: 3px; word-break: break-all; }
+code.flag { background: #fff5c2; color: #5a4300; font-weight: bold; }
+code.sm { font-size: 7pt; }
+.cover { page-break-after: always; padding-top: 60px; }
+.inst { font-size: 12pt; color: #333; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 9pt; }
+th, td { border: 1px solid #c9ced6; padding: 4px 6px; vertical-align: top; text-align: left; }
+th { background: #e8ecf2; }
+table.meta { width: 60%; font-size: 11pt; } table.meta th { width: 40%; }
+table.log td:nth-child(1), table.log td:nth-child(2) { white-space: nowrap; width: 1%; }
+table.log td:nth-child(3) { width: 46%; }
+table.log code { background: none; padding: 0; font-size: 7.8pt; }
+tr.win td { background: #eaf6e8; } tr.dead td { background: #f4f4f4; color: #555; }
+.legend { font-size: 8.5pt; color: #555; }
+.win-k, .dead-k { display: inline-block; width: 10px; height: 10px; border: 1px solid #aaa; vertical-align: middle; }
+.win-k { background: #eaf6e8; } .dead-k { background: #f4f4f4; }
+caption { caption-side: top; text-align: left; font-weight: bold; padding-bottom: 4px; }
+figure { margin: 10px 0 16px; page-break-inside: avoid; }
+figure img { max-width: 100%; border: 1px solid #ccd; }
+figure.art img { max-height: 300px; max-width: 70%; }
+figcaption { font-size: 8.5pt; color: #444; margin-top: 3px; }
+.story { background: #f5f7fa; border-left: 4px solid #1d3b6e; padding: 6px 10px; }
+ul.fl li { margin: 3px 0; } .ref { font-size: 8.5pt; color: #666; }

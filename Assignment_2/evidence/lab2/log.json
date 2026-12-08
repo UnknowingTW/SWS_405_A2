@@ -1,0 +1,114 @@
+{
+ "01": {
+  "title": "imageinfo - identify the OS profile",
+  "cmd": "volatility -f MemoryDump_Lab2.raw imageinfo",
+  "rc": 0,
+  "started": "2026-12-08T01:08:09",
+  "secs": 29.5
+ },
+ "02": {
+  "title": "pslist - running processes",
+  "cmd": "volatility -f MemoryDump_Lab2.raw --profile=Win7SP1x64 pslist",
+  "rc": 0,
+  "started": "2026-12-08T01:08:38",
+  "secs": 8.1
+ },
+ "03": {
+  "title": "cmdscan / consoles - terminal activity (dead end)",
+  "cmd": "volatility -f MemoryDump_Lab2.raw --profile=Win7SP1x64 cmdscan ; volatility -f MemoryDump_Lab2.raw --profile=Win7SP1x64 consoles",
+  "rc": 0,
+  "started": "2026-12-08T01:08:46",
+  "secs": 20.5
+ },
+ "04": {
+  "title": "envars - custom NEW_TMP variable",
+  "cmd": "volatility -f MemoryDump_Lab2.raw --profile=Win7SP1x64 envars | grep -i NEW_TMP | head -8",
+  "rc": 0,
+  "started": "2026-12-08T01:09:07",
+  "secs": 13.2
+ },
+ "05": {
+  "title": "Decode NEW_TMP value -> FLAG 1",
+  "cmd": "echo ZmxhZ3t3M2xjMG0zX1QwXyRUNGczXyFfT2ZfTDRCXzJ9 | base64 -d; echo",
+  "rc": 0,
+  "started": "2026-12-08T01:09:20",
+  "secs": 0.0
+ },
+ "06": {
+  "title": "cmdline - KeePass opened Hidden.kdbx",
+  "cmd": "volatility -f MemoryDump_Lab2.raw --profile=Win7SP1x64 cmdline -p 3008,3260",
+  "rc": 0,
+  "started": "2026-12-08T01:09:20",
+  "secs": 8.9
+ },
+ "07": {
+  "title": "filescan - database and password image",
+  "cmd": "volatility -f MemoryDump_Lab2.raw --profile=Win7SP1x64 filescan > filescan.txt; grep -iE 'kdbx|password' filescan.txt",
+  "rc": 0,
+  "started": "2026-12-08T01:09:29",
+  "secs": 14.5
+ },
+ "08": {
+  "title": "dumpfiles - extract Hidden.kdbx",
+  "cmd": "mkdir -p kdbx && volatility -f MemoryDump_Lab2.raw --profile=Win7SP1x64 dumpfiles -Q 0x000000003fb112a0 -D kdbx/ && cp kdbx/file.None.*.dat Hidden.kdbx && file Hidden.kdbx",
+  "rc": 0,
+  "started": "2026-12-08T01:09:44",
+  "secs": 8.0
+ },
+ "09": {
+  "title": "hashdump - account hashes (not the KeePass master password)",
+  "cmd": "volatility -f MemoryDump_Lab2.raw --profile=Win7SP1x64 hashdump",
+  "rc": 0,
+  "started": "2026-12-08T01:09:52",
+  "secs": 11.0
+ },
+ "10": {
+  "title": "dumpfiles - extract Password.png",
+  "cmd": "mkdir -p png && volatility -f MemoryDump_Lab2.raw --profile=Win7SP1x64 dumpfiles -Q 0x000000003fce1c70 -D png/ && cp png/file.None.*.dat Password.png && file Password.png",
+  "rc": 0,
+  "started": "2026-12-08T01:10:03",
+  "secs": 8.0
+ },
+ "11": {
+  "title": "Open Hidden.kdbx with master password P4SSw0rd_123",
+  "cmd": "echo 'P4SSw0rd_123' | keepassxc-cli ls -R Hidden.kdbx",
+  "rc": 0,
+  "started": "2026-12-08T01:10:11",
+  "secs": 0.1
+ },
+ "12": {
+  "title": "Recycle Bin entry \"Sabka Baap\" -> FLAG 2",
+  "cmd": "echo 'P4SSw0rd_123' | keepassxc-cli show -s Hidden.kdbx 'Recycle Bin/Sabka Baap'",
+  "rc": 0,
+  "started": "2026-12-08T01:10:11",
+  "secs": 0.0
+ },
+ "13": {
+  "title": "chromehistory (community plugin) - visited URLs",
+  "cmd": "volatility --plugins=$HOME/volatility-plugins -f MemoryDump_Lab2.raw --profile=Win7SP1x64 chromehistory > chromehistory.txt; head -4 chromehistory.txt; grep -iE \"mega|drive\" chromehistory.txt",
+  "rc": 0,
+  "started": "2026-12-08T01:10:11",
+  "secs": 11.3
+ },
+ "14": {
+  "title": "Downloaded MEGA file - read the zip comment",
+  "cmd": "ls -l Important.zip; unzip -z Important.zip",
+  "rc": 0,
+  "started": "2026-12-08T01:10:22",
+  "secs": 0.0
+ },
+ "15": {
+  "title": "Derive password: SHA1 of Lab 1 stage-3 flag (lowercase hex)",
+  "cmd": "echo -n 'flag{w3ll_3rd_stage_was_easy}' | sha1sum",
+  "rc": 0,
+  "started": "2026-12-08T01:10:22",
+  "secs": 0.0
+ },
+ "16": {
+  "title": "Unzip Important.zip -> FLAG 3",
+  "cmd": "7z x -y -p6045dd90029719a039fd2d2ebcca718439dd100a Important.zip && file Important.png",
+  "rc": 0,
+  "started": "2026-12-08T01:10:44",
+  "secs": 0.0
+ }
+}

@@ -1,0 +1,8 @@
+# Step 09: Make WAV working copies for analysis
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_3/demo
+# started: 2026-12-08T01:22:22  duration: 0.1s  exit code: 0
+# $ ffmpeg -hide_banner -loglevel error -y -i Working/audio_original.m4a -ar 44100 Audio/original_work.wav && cp Working/audio_questioned.wav Audio/questioned_work.wav && ls -l Audio/
+
+total 2040
+-rw-rw-r-- 1 kp kp 1465766 Dec  8 01:22 original_work.wav
+-rw-r--r-- 1 kp kp  619632 Dec  8 01:22 questioned_work.wav

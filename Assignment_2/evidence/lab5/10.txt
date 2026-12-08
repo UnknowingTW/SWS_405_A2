@@ -1,0 +1,13 @@
+# Lab 5 step 10: Wrong (Lab 3) variant as password (dead end)
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab5
+# started: 2026-12-08T01:10:49  duration: 0.4s  exit code: 11
+# $ unrar x -y -p'flag{!!_w3LL_d0n3_St4g3-1_0f_L4B_3_D0n3_!!}' SW1wb3J0YW50.rar
+
+
+UNRAR 6.21 freeware      Copyright (c) 1993-2023 Alexander Roshal
+
+
+Extracting from SW1wb3J0YW50.rar
+
+Incorrect password for Stage2.png
+Total errors: 1

@@ -1,0 +1,8 @@
+# Lab 1 step 10: dumpfiles - extract Important.rar from memory
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab1
+# started: 2026-12-08T01:07:22  duration: 8.0s  exit code: 0
+# $ mkdir -p rar && volatility -f MemoryDump_Lab1.raw --profile=Win7SP1x64 dumpfiles -Q 0x000000003fa3ebc0 -D rar/ && cp rar/file.None.*.dat Important.rar && file Important.rar
+
+Volatility Foundation Volatility Framework 2.6.1
+DataSectionObject 0x3fa3ebc0   None   \Device\HarddiskVolume2\Users\Alissa Simpson\Documents\Important.rar
+Important.rar: RAR archive data, v5

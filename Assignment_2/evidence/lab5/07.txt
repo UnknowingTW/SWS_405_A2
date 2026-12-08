@@ -1,0 +1,8 @@
+# Lab 5 step 07: chromehistory - wrong browser for this image (dead end)
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab5
+# started: 2026-12-08T01:10:16  duration: 10.3s  exit code: 0
+# $ volatility --plugins=$HOME/volatility-plugins -f MemoryDump_Lab5.raw --profile=Win7SP1x64 chromehistory 2>&1 | tail -5
+
+Volatility Foundation Volatility Framework 2.6.1
+Index  URL                                                                              Title                                                                            Visits Typed Last Visit Time            Hidden Favicon ID
+------ -------------------------------------------------------------------------------- -------------------------------------------------------------------------------- ------ ----- -------------------------- ------ ----------

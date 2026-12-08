@@ -1,0 +1,10 @@
+# Lab 3 step 06: dumpfiles - extract evilscript.py and vip.txt
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab3
+# started: 2026-12-08T01:07:13  duration: 7.7s  exit code: 0
+# $ mkdir -p d && volatility -f MemoryDump_Lab3.raw --profile=Win7SP1x86_23418 dumpfiles -Q 0x000000003de1b5f0,0x000000003e727e50 -D d/ -n && ls d/
+
+Volatility Foundation Volatility Framework 2.6.1
+DataSectionObject 0x3de1b5f0   None   \Device\HarddiskVolume2\Users\hello\Desktop\evilscript.py.py
+DataSectionObject 0x3e727e50   None   \Device\HarddiskVolume2\Users\hello\Desktop\vip.txt
+file.None.0x83e52420.vip.txt.dat
+file.None.0xbc2b6af0.evilscript.py.py.dat

@@ -1,0 +1,36 @@
+# Lab 1 step 07: envars - variable names ranked by rarity (dead end)
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab1
+# started: 2026-12-08T01:10:26  duration: 12.9s  exit code: 0
+# $ volatility -f MemoryDump_Lab1.raw --profile=Win7SP1x64 envars > envars.txt; awk 'NR>2 {print $4}' envars.txt | sort | uniq -c | sort -n | head -30
+
+Volatility Foundation Volatility Framework 2.6.1
+      1 MpConfig_ProductAppDataPath
+      1 MpConfig_ProductCodeName
+      1 MpConfig_ProductPath
+      1 MpConfig_Produ...erAppDataPath
+      1 MpConfig_ReportingGUID
+      1 OANOCACHE
+      1 PROMPT
+      7 SESSIONNAME
+     13 HOMEDRIVE
+     13 HOMEPATH
+     13 LOGONSERVER
+     33 APPDATA
+     33 LOCALAPPDATA
+     33 USERDOMAIN
+     39 ALLUSERSPROFILE
+     39 COMPUTERNAME
+     39 ProgramData
+     39 PUBLIC
+     39 USERPROFILE
+     41 CommonProgramFiles
+     41 CommonProgramFiles(x86)
+     41 CommonProgramW6432
+     41 ProgramFiles
+     41 ProgramFiles(x86)
+     41 ProgramW6432
+     45 ComSpec
+     45 FP_NO_HOST_CHECK
+     45 NUMBER_OF_PROCESSORS
+     45 OS
+     45 PATHEXT

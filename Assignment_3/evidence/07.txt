@@ -1,0 +1,19 @@
+# Step 07: Stream properties with ffprobe
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_3/demo
+# started: 2026-12-08T01:22:21  duration: 0.1s  exit code: 0
+# $ for f in Working/audio_original.m4a Working/audio_questioned.wav; do echo "== $f"; ffprobe -v error -show_entries format=format_name,duration,bit_rate:stream=codec_name,sample_rate,channels -of default=noprint_wrappers=1 $f; done
+
+== Working/audio_original.m4a
+codec_name=aac
+sample_rate=48000
+channels=1
+format_name=mov,mp4,m4a,3gp,3g2,mj2
+duration=16.617000
+bit_rate=163471
+== Working/audio_questioned.wav
+codec_name=pcm_s16le
+sample_rate=44100
+channels=1
+format_name=wav
+duration=7.023764
+bit_rate=705754

@@ -1,0 +1,9 @@
+# Lab 4 step 06: dumpfiles - try to extract Important.txt (fails)
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab4
+# started: 2026-12-08T01:08:30  duration: 8.0s  exit code: 0
+# $ mkdir -p t && volatility -f MemoryDump_Lab4.raw --profile=Win7SP1x64 dumpfiles -Q 0x000000003fc398d0 -D t/; echo "--- files written:"; ls -l t/
+
+Volatility Foundation Volatility Framework 2.6.1
+DataSectionObject 0x3fc398d0   None   \Device\HarddiskVolume2\Users\SlimShady\Desktop\Important.txt
+--- files written:
+total 0

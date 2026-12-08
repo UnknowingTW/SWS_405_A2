@@ -1,0 +1,79 @@
+{
+ "01": {
+  "title": "imageinfo - identify the OS profile",
+  "cmd": "volatility -f MemoryDump_Lab5.raw imageinfo",
+  "rc": 0,
+  "started": "2026-12-08T01:09:07",
+  "secs": 30.5
+ },
+ "02": {
+  "title": "pslist - running processes",
+  "cmd": "volatility -f MemoryDump_Lab5.raw --profile=Win7SP1x64 pslist",
+  "rc": 0,
+  "started": "2026-12-08T01:09:37",
+  "secs": 8.1
+ },
+ "03": {
+  "title": "cmdline - what WinRAR had open",
+  "cmd": "volatility -f MemoryDump_Lab5.raw --profile=Win7SP1x64 cmdline -p 2924",
+  "rc": 0,
+  "started": "2026-12-08T01:09:45",
+  "secs": 8.4
+ },
+ "04": {
+  "title": "filescan - locate the archive",
+  "cmd": "volatility -f MemoryDump_Lab5.raw --profile=Win7SP1x64 filescan > filescan.txt; grep -iE '\\.rar' filescan.txt",
+  "rc": 0,
+  "started": "2026-12-08T01:09:54",
+  "secs": 13.9
+ },
+ "05": {
+  "title": "dumpfiles - extract SW1wb3J0YW50.rar",
+  "cmd": "mkdir -p r && volatility -f MemoryDump_Lab5.raw --profile=Win7SP1x64 dumpfiles -Q 0x000000003eed56f0 -D r/ && cp r/file.None.*.dat SW1wb3J0YW50.rar && file SW1wb3J0YW50.rar; echo -n SW1wb3J0YW50 | base64 -d; echo",
+  "rc": 0,
+  "started": "2026-12-08T01:10:08",
+  "secs": 8.0
+ },
+ "06": {
+  "title": "Try to open the archive (password required)",
+  "cmd": "unrar x -p- -y SW1wb3J0YW50.rar",
+  "rc": 11,
+  "started": "2026-12-08T01:10:16",
+  "secs": 0.4
+ },
+ "07": {
+  "title": "chromehistory - wrong browser for this image (dead end)",
+  "cmd": "volatility --plugins=$HOME/volatility-plugins -f MemoryDump_Lab5.raw --profile=Win7SP1x64 chromehistory 2>&1 | tail -5",
+  "rc": 0,
+  "started": "2026-12-08T01:10:16",
+  "secs": 10.3
+ },
+ "08": {
+  "title": "iehistory - Internet Explorer / WinINet history",
+  "cmd": "volatility -f MemoryDump_Lab5.raw --profile=Win7SP1x64 iehistory > iehistory.txt; grep -iE \"Location\" iehistory.txt | grep -iE \"\\.bmp|\\.rar\" | sort -u",
+  "rc": 0,
+  "started": "2026-12-08T01:10:26",
+  "secs": 22.0
+ },
+ "09": {
+  "title": "Decode the long base64 filenames -> FLAG 1",
+  "cmd": "for s in ZmxhZ3shIV93M0xMX2QwbjNfU3Q0ZzMtMV8wZl9MNEJfM19EMG4zXyEhfQ ZmxhZ3shIV93M0xMX2QwbjNfU3Q0ZzMtMV8wZl9MNEJfNV9EMG4zXyEhfQ; do echo \"$s==\" | base64 -d 2>/dev/null; echo; done",
+  "rc": 0,
+  "started": "2026-12-08T01:10:49",
+  "secs": 0.0
+ },
+ "10": {
+  "title": "Wrong (Lab 3) variant as password (dead end)",
+  "cmd": "unrar x -y -p'flag{!!_w3LL_d0n3_St4g3-1_0f_L4B_3_D0n3_!!}' SW1wb3J0YW50.rar",
+  "rc": 11,
+  "started": "2026-12-08T01:10:49",
+  "secs": 0.4
+ },
+ "11": {
+  "title": "Correct Lab 5 flag as password -> FLAG 2",
+  "cmd": "unrar x -y -p'flag{!!_w3LL_d0n3_St4g3-1_0f_L4B_5_D0n3_!!}' SW1wb3J0YW50.rar && file Stage2.png",
+  "rc": 0,
+  "started": "2026-12-08T01:10:49",
+  "secs": 0.4
+ }
+}

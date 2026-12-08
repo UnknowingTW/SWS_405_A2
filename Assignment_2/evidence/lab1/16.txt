@@ -1,0 +1,25 @@
+# Lab 1 step 16: Search mspaint memory for a raw bitmap canvas
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab1
+# started: 2026-12-08T01:08:04  duration: 4.0s  exit code: 0
+# $ python3 ../../tools/find_canvas.py 2424.dmp
+
+Candidate canvas blocks (offset, %white, %dark):
+  0x005d0000  0.98  0.009
+  0x005e0000  0.97  0.016
+  0x005f0000  0.89  0.066
+  0x00600000  0.92  0.050
+  0x00610000  0.96  0.021
+  0x00620000  0.90  0.062
+  0x00640000  0.91  0.056
+  0x00650000  0.97  0.018
+  0x006e0000  0.98  0.009
+  0x006f0000  0.97  0.016
+  0x00700000  0.89  0.066
+  0x00710000  0.92  0.050
+
+Autocorrelation of non-white pixels starting at 0x5d0000 (best lags = likely width):
+  width=  615 px   score=41412
+  width=  616 px   score=38695
+  width= 1230 px   score=38417
+  width=  614 px   score=38200
+  width= 1231 px   score=36416

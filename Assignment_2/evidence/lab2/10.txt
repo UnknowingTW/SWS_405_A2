@@ -1,0 +1,8 @@
+# Lab 2 step 10: dumpfiles - extract Password.png
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab2
+# started: 2026-12-08T01:10:03  duration: 8.0s  exit code: 0
+# $ mkdir -p png && volatility -f MemoryDump_Lab2.raw --profile=Win7SP1x64 dumpfiles -Q 0x000000003fce1c70 -D png/ && cp png/file.None.*.dat Password.png && file Password.png
+
+Volatility Foundation Volatility Framework 2.6.1
+DataSectionObject 0x3fce1c70   None   \Device\HarddiskVolume2\Users\Alissa Simpson\Pictures\Password.png
+Password.png: PNG image data, 1587 x 2245, 8-bit/color RGBA, non-interlaced

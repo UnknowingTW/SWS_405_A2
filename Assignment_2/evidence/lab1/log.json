@@ -1,0 +1,128 @@
+{
+ "01": {
+  "title": "imageinfo - identify the OS profile",
+  "cmd": "volatility -f MemoryDump_Lab1.raw imageinfo",
+  "rc": 0,
+  "started": "2026-12-08T01:05:32",
+  "secs": 42.4
+ },
+ "02": {
+  "title": "pslist - running processes",
+  "cmd": "volatility -f MemoryDump_Lab1.raw --profile=Win7SP1x64 pslist",
+  "rc": 0,
+  "started": "2026-12-08T01:06:14",
+  "secs": 8.2
+ },
+ "03": {
+  "title": "pstree - parent/child relationships",
+  "cmd": "volatility -f MemoryDump_Lab1.raw --profile=Win7SP1x64 pstree",
+  "rc": 0,
+  "started": "2026-12-08T01:06:22",
+  "secs": 8.3
+ },
+ "04": {
+  "title": "cmdscan - command history buffers",
+  "cmd": "volatility -f MemoryDump_Lab1.raw --profile=Win7SP1x64 cmdscan",
+  "rc": 0,
+  "started": "2026-12-08T01:06:31",
+  "secs": 10.2
+ },
+ "05": {
+  "title": "consoles - full console screen buffer",
+  "cmd": "volatility -f MemoryDump_Lab1.raw --profile=Win7SP1x64 consoles",
+  "rc": 0,
+  "started": "2026-12-08T01:06:41",
+  "secs": 10.8
+ },
+ "06": {
+  "title": "Decode the base64 string -> FLAG 1",
+  "cmd": "echo ZmxhZ3t0aDFzXzFzX3RoM18xc3Rfc3Q0ZzMhIX0= | base64 -d; echo",
+  "rc": 0,
+  "started": "2026-12-08T01:06:52",
+  "secs": 0.0
+ },
+ "07": {
+  "title": "envars - variable names ranked by rarity (dead end)",
+  "cmd": "volatility -f MemoryDump_Lab1.raw --profile=Win7SP1x64 envars > envars.txt; awk 'NR>2 {print $4}' envars.txt | sort | uniq -c | sort -n | head -30",
+  "rc": 0,
+  "started": "2026-12-08T01:10:26",
+  "secs": 12.9
+ },
+ "08": {
+  "title": "cmdline - what WinRAR had open",
+  "cmd": "volatility -f MemoryDump_Lab1.raw --profile=Win7SP1x64 cmdline -p 1512",
+  "rc": 0,
+  "started": "2026-12-08T01:07:01",
+  "secs": 8.2
+ },
+ "09": {
+  "title": "filescan - locate Important.rar",
+  "cmd": "volatility -f MemoryDump_Lab1.raw --profile=Win7SP1x64 filescan > filescan.txt; grep -i important filescan.txt",
+  "rc": 0,
+  "started": "2026-12-08T01:07:09",
+  "secs": 13.6
+ },
+ "10": {
+  "title": "dumpfiles - extract Important.rar from memory",
+  "cmd": "mkdir -p rar && volatility -f MemoryDump_Lab1.raw --profile=Win7SP1x64 dumpfiles -Q 0x000000003fa3ebc0 -D rar/ && cp rar/file.None.*.dat Important.rar && file Important.rar",
+  "rc": 0,
+  "started": "2026-12-08T01:07:22",
+  "secs": 8.0
+ },
+ "11": {
+  "title": "Try to open the archive (no password)",
+  "cmd": "unrar x -p- -y Important.rar",
+  "rc": 11,
+  "started": "2026-12-08T01:07:31",
+  "secs": 0.4
+ },
+ "12": {
+  "title": "hashdump - recover account NTLM hashes",
+  "cmd": "volatility -f MemoryDump_Lab1.raw --profile=Win7SP1x64 hashdump",
+  "rc": 0,
+  "started": "2026-12-08T01:07:31",
+  "secs": 10.7
+ },
+ "13": {
+  "title": "Unlock Important.rar with UPPERCASE NTLM hash -> FLAG 2",
+  "cmd": "unrar x -y -pF4FF64C8BAAC57D22F22EDC681055BA6 Important.rar && file flag3.png",
+  "rc": 0,
+  "started": "2026-12-08T01:07:42",
+  "secs": 0.4
+ },
+ "14": {
+  "title": "memdump - dump the mspaint.exe process memory",
+  "cmd": "volatility -f MemoryDump_Lab1.raw --profile=Win7SP1x64 memdump -p 2424 -D . && ls -l 2424.dmp",
+  "rc": 0,
+  "started": "2026-12-08T01:07:42",
+  "secs": 10.9
+ },
+ "15": {
+  "title": "strings search of mspaint memory for a flag (dead end)",
+  "cmd": "strings -a 2424.dmp | grep -iE 'flag\\{|inctf\\{' | head; echo \"[matches: $(strings -a 2424.dmp | grep -ciE 'flag\\{|inctf\\{')]\"",
+  "rc": 0,
+  "started": "2026-12-08T01:07:53",
+  "secs": 11.5
+ },
+ "16": {
+  "title": "Search mspaint memory for a raw bitmap canvas",
+  "cmd": "python3 ../../tools/find_canvas.py 2424.dmp",
+  "rc": 0,
+  "started": "2026-12-08T01:08:04",
+  "secs": 4.0
+ },
+ "17": {
+  "title": "First render attempt at the first candidate block (wrapped/misaligned)",
+  "cmd": "python3 ../../tools/render_canvas.py 2424.dmp 0x5d0000 615 700 mspaint_try1.png",
+  "rc": 0,
+  "started": "2026-12-08T01:10:39",
+  "secs": 0.1
+ },
+ "18": {
+  "title": "Re-render aligned to a row start (x-offset 150 px, 480 rows in) -> FLAG 3",
+  "cmd": "python3 ../../tools/render_canvas.py 2424.dmp 0x6c06d8 615 300 mspaint_canvas.png",
+  "rc": 0,
+  "started": "2026-12-08T01:10:39",
+  "secs": 0.1
+ }
+}

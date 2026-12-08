@@ -1,0 +1,25 @@
+# Lab 2 step 11: Open Hidden.kdbx with master password P4SSw0rd_123
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab2
+# started: 2026-12-08T01:10:11  duration: 0.1s  exit code: 0
+# $ echo 'P4SSw0rd_123' | keepassxc-cli ls -R Hidden.kdbx
+
+Enter password to unlock Hidden.kdbx: 
+General/
+  fake
+  fake again
+  oh not again!
+  why God!!
+Windows/
+  [empty]
+Network/
+  [empty]
+Internet/
+  [empty]
+eMail/
+  [empty]
+Homebanking/
+  [empty]
+Recycle Bin/
+  Sample Entry
+  Sample Entry #2
+  Sabka Baap

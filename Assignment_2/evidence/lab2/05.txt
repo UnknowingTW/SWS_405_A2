@@ -1,0 +1,6 @@
+# Lab 2 step 05: Decode NEW_TMP value -> FLAG 1
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab2
+# started: 2026-12-08T01:09:20  duration: 0.0s  exit code: 0
+# $ echo ZmxhZ3t3M2xjMG0zX1QwXyRUNGczXyFfT2ZfTDRCXzJ9 | base64 -d; echo
+
+flag{w3lc0m3_T0_$T4g3_!_Of_L4B_2}

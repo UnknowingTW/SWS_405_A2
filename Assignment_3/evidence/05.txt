@@ -1,0 +1,9 @@
+# Step 05: Identify the real file type
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_3/demo
+# started: 2026-12-08T01:22:21  duration: 0.0s  exit code: 0
+# $ file Working/*
+
+Working/audio_original.m4a:   ISO Media, Apple iTunes ALAC/AAC-LC (.M4A) Audio
+Working/audio_questioned.wav: RIFF (little-endian) data, WAVE audio, Microsoft PCM, 16 bit, mono 44100 Hz
+Working/video_edited.mp4:     ISO Media, MP4 Base Media v1 [ISO 14496-12:2003]
+Working/video_original.mov:   ISO Media, Apple QuickTime movie, Apple QuickTime (.MOV/QT)

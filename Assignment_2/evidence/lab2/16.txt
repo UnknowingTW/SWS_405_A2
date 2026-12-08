@@ -1,0 +1,24 @@
+# Lab 2 step 16: Unzip Important.zip -> FLAG 3
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab2
+# started: 2026-12-08T01:10:44  duration: 0.0s  exit code: 0
+# $ 7z x -y -p6045dd90029719a039fd2d2ebcca718439dd100a Important.zip && file Important.png
+
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=en_US.UTF-8 Threads:12 OPEN_MAX:524288, ASM
+
+Scanning the drive for archives:
+1 file, 57457 bytes (57 KiB)
+
+Extracting archive: Important.zip
+--
+Path = Important.zip
+Type = zip
+Physical Size = 57457
+Comment = Password is SHA1(stage-3-FLAG) from Lab-1. Password is in lowercase.
+
+Everything is Ok
+
+Size:       59291
+Compressed: 57457
+Important.png: PNG image data, 500 x 500, 8-bit/color RGBA, non-interlaced

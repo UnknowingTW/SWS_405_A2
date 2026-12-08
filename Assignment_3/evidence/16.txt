@@ -1,0 +1,36 @@
+# Step 16: Container, codec and stream properties (ffprobe)
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_3/demo
+# started: 2026-12-08T01:24:47  duration: 0.3s  exit code: 0
+# $ for f in Working/video_original.mov Working/video_edited.mp4; do echo "== $f"; ffprobe -v error -show_entries format=format_name,duration,bit_rate:format_tags=creation_time,encoder:stream=codec_type,codec_name,width,height,r_frame_rate,nb_frames -of default=noprint_wrappers=1 $f; done; ffprobe -hide_banner -show_format -show_streams Working/video_original.mov > Reports/ffprobe_original.txt 2>&1; ffprobe -hide_banner -show_format -show_streams Working/video_edited.mp4 > Reports/ffprobe_edited.txt 2>&1
+
+== Working/video_original.mov
+codec_name=h264
+codec_type=video
+width=1280
+height=720
+r_frame_rate=30/1
+nb_frames=600
+codec_name=aac
+codec_type=audio
+r_frame_rate=0/0
+nb_frames=939
+format_name=mov,mp4,m4a,3gp,3g2,mj2
+duration=20.000000
+bit_rate=4192187
+TAG:creation_time=2026-09-03T10:22:11.000000Z;2026-09-03T10:22:11Z
+== Working/video_edited.mp4
+codec_name=h264
+codec_type=video
+width=1280
+height=720
+r_frame_rate=30/1
+nb_frames=480
+codec_name=aac
+codec_type=audio
+r_frame_rate=0/0
+nb_frames=751
+format_name=mov,mp4,m4a,3gp,3g2,mj2
+duration=16.000000
+bit_rate=278845
+TAG:creation_time=2026-09-05T02:41:07.000000Z
+TAG:encoder=Lavf60.16.100

@@ -1,0 +1,7 @@
+# Step 19: Frame hashes (framemd5): identical frames?
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_3/demo
+# started: 2026-12-08T01:24:52  duration: 2.3s  exit code: 0
+# $ ffmpeg -hide_banner -loglevel error -y -i Working/video_original.mov -map 0:v -f framemd5 Reports/original.md5 && ffmpeg -hide_banner -loglevel error -y -i Working/video_edited.mp4 -map 0:v -f framemd5 Reports/edited.md5 && awk -F, '!/^#/{print $NF}' Reports/original.md5 | sort > Reports/h1.txt && awk -F, '!/^#/{print $NF}' Reports/edited.md5 | sort > Reports/h2.txt && echo "frames hashed: original $(wc -l < Reports/h1.txt), edited $(wc -l < Reports/h2.txt)"; echo "identical frame hashes: $(comm -12 Reports/h1.txt Reports/h2.txt | wc -l)"
+
+frames hashed: original 600, edited 480
+identical frame hashes: 0

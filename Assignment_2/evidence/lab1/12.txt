@@ -1,0 +1,11 @@
+# Lab 1 step 12: hashdump - recover account NTLM hashes
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab1
+# started: 2026-12-08T01:07:31  duration: 10.7s  exit code: 0
+# $ volatility -f MemoryDump_Lab1.raw --profile=Win7SP1x64 hashdump
+
+Volatility Foundation Volatility Framework 2.6.1
+Administrator:500:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::
+Guest:501:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::
+SmartNet:1001:aad3b435b51404eeaad3b435b51404ee:4943abb39473a6f32c11301f4987e7e0:::
+HomeGroupUser$:1002:aad3b435b51404eeaad3b435b51404ee:f0fc3d257814e08fea06e63c5762ebd5:::
+Alissa Simpson:1003:aad3b435b51404eeaad3b435b51404ee:f4ff64c8baac57d22f22edc681055ba6:::

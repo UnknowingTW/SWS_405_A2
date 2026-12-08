@@ -1,0 +1,7 @@
+# Lab 5 step 04: filescan - locate the archive
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab5
+# started: 2026-12-08T01:09:54  duration: 13.9s  exit code: 0
+# $ volatility -f MemoryDump_Lab5.raw --profile=Win7SP1x64 filescan > filescan.txt; grep -iE '\.rar' filescan.txt
+
+Volatility Foundation Volatility Framework 2.6.1
+0x000000003eed56f0      1      0 R--r-- \Device\HarddiskVolume2\Users\SmartNet\Documents\SW1wb3J0YW50.rar

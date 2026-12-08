@@ -1,0 +1,14 @@
+# Lab 2 step 04: envars - custom NEW_TMP variable
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab2
+# started: 2026-12-08T01:09:07  duration: 13.2s  exit code: 0
+# $ volatility -f MemoryDump_Lab2.raw --profile=Win7SP1x64 envars | grep -i NEW_TMP | head -8
+
+Volatility Foundation Volatility Framework 2.6.1
+     320 csrss.exe            0x0000000000481320 NEW_TMP                        C:\Windows\ZmxhZ3t3M2xjMG0zX1QwXyRUNGczXyFfT2ZfTDRCXzJ9
+     368 csrss.exe            0x0000000000371320 NEW_TMP                        C:\Windows\ZmxhZ3t3M2xjMG0zX1QwXyRUNGczXyFfT2ZfTDRCXzJ9
+     376 psxss.exe            0x0000000000311320 NEW_TMP                        C:\Windows\ZmxhZ3t3M2xjMG0zX1QwXyRUNGczXyFfT2ZfTDRCXzJ9
+     416 winlogon.exe         0x000000000028d890 NEW_TMP                        C:\Windows\ZmxhZ3t3M2xjMG0zX1QwXyRUNGczXyFfT2ZfTDRCXzJ9
+     424 wininit.exe          0x000000000030a600 NEW_TMP                        C:\Windows\ZmxhZ3t3M2xjMG0zX1QwXyRUNGczXyFfT2ZfTDRCXzJ9
+     484 services.exe         0x00000000001a1320 NEW_TMP                        C:\Windows\ZmxhZ3t3M2xjMG0zX1QwXyRUNGczXyFfT2ZfTDRCXzJ9
+     492 lsass.exe            0x00000000001a1320 NEW_TMP                        C:\Windows\ZmxhZ3t3M2xjMG0zX1QwXyRUNGczXyFfT2ZfTDRCXzJ9
+     500 lsm.exe              0x00000000003f1320 NEW_TMP                        C:\Windows\ZmxhZ3t3M2xjMG0zX1QwXyRUNGczXyFfT2ZfTDRCXzJ9

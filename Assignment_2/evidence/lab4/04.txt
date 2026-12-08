@@ -1,0 +1,8 @@
+# Lab 4 step 04: dumpfiles - extract galf.jpeg (suspicious image)
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab4
+# started: 2026-12-08T01:08:21  duration: 8.0s  exit code: 0
+# $ mkdir -p g && volatility -f MemoryDump_Lab4.raw --profile=Win7SP1x64 dumpfiles -Q 0x000000003e8ad250 -D g/ && cp g/file.None.*.dat galf.jpeg && file galf.jpeg
+
+Volatility Foundation Volatility Framework 2.6.1
+DataSectionObject 0x3e8ad250   None   \Device\HarddiskVolume2\Users\eminem\Desktop\galf.jpeg
+galf.jpeg: JPEG image data, JFIF standard 1.01, aspect ratio, density 1x1, segment length 16, baseline, precision 8, 1500x844, components 3

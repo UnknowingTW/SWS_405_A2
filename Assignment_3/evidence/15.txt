@@ -1,0 +1,10 @@
+# Step 15: Enhancement on a copy: notch out 50/100/150 Hz hum
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_3/demo
+# started: 2026-12-08T01:24:47  duration: 0.2s  exit code: 0
+# $ ffmpeg -hide_banner -loglevel error -y -i Audio/questioned_work.wav -af "bandreject=f=50:width_type=h:w=6,bandreject=f=100:width_type=h:w=6,bandreject=f=150:width_type=h:w=6,bandreject=f=50:width_type=h:w=6,bandreject=f=100:width_type=h:w=6,bandreject=f=150:width_type=h:w=6" Audio/questioned_enhanced.wav && sox Audio/questioned_enhanced.wav -n remix 1 sinc 20-400 gain -n rate 1k spectrogram -X 100 -y 257 -z 85 -t "enhanced 0-500 Hz" -o Reports/hum_enhanced.png && printf "50 Hz band after join, before: "; sox Audio/questioned_work.wav -n trim 6.2 0.7 sinc 45-55 stat 2>&1 | grep "RMS     amp"; printf "50 Hz band after join, after:  "; sox Audio/questioned_enhanced.wav -n trim 6.2 0.7 sinc 45-55 stat 2>&1 | grep "RMS     amp"; sha256sum Working/audio_questioned.wav Audio/questioned_work.wav Audio/questioned_enhanced.wav
+
+50 Hz band after join, before: RMS     amplitude:     0.000382
+50 Hz band after join, after:  RMS     amplitude:     0.000211
+b92450ae1a9966d7cf30f933807d1c23ea73f099d8b9af589a5270694956de15  Working/audio_questioned.wav
+b92450ae1a9966d7cf30f933807d1c23ea73f099d8b9af589a5270694956de15  Audio/questioned_work.wav
+24df71fbe655686957574c6b617dfb335537515f86d9cc761ad7f5aed2b3b10c  Audio/questioned_enhanced.wav

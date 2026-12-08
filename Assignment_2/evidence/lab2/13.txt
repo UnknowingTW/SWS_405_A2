@@ -1,0 +1,11 @@
+# Lab 2 step 13: chromehistory (community plugin) - visited URLs
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab2
+# started: 2026-12-08T01:10:11  duration: 11.3s  exit code: 0
+# $ volatility --plugins=$HOME/volatility-plugins -f MemoryDump_Lab2.raw --profile=Win7SP1x64 chromehistory > chromehistory.txt; head -4 chromehistory.txt; grep -iE "mega|drive" chromehistory.txt
+
+Volatility Foundation Volatility Framework 2.6.1
+Index  URL                                                                              Title                                                                            Visits Typed Last Visit Time            Hidden Favicon ID
+------ -------------------------------------------------------------------------------- -------------------------------------------------------------------------------- ------ ----- -------------------------- ------ ----------
+    34 https://bi0s.in/                                                                 Amrita Bios                                                                           1     1 2019-12-14 10:37:11.596681        N/A       
+    33 http://bi0s.in/                                                                  Amrita Bios                                                                           1     0 2019-12-14 10:37:11.596681        N/A       
+    32 https://mega.nz/#F!TrgSQQTS!H0ZrUzF0B-ZKNM3y9E76lg                               MEGA                                                                                  2     0 2019-12-14 10:21:39.602970        N/A       

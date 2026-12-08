@@ -1,0 +1,11 @@
+# Step 18: Frame types and GOP structure
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_3/demo
+# started: 2026-12-08T01:24:49  duration: 3.3s  exit code: 0
+# $ ffprobe -v error -select_streams v:0 -show_entries frame=best_effort_timestamp_time,pict_type -of csv=p=0 Working/video_original.mov > Reports/frames_original.csv; ffprobe -v error -select_streams v:0 -show_entries frame=best_effort_timestamp_time,pict_type -of csv=p=0 Working/video_edited.mp4 > Reports/frames_edited.csv; for f in original edited; do echo "== $f: $(wc -l < Reports/frames_$f.csv) frames, $(grep -c I Reports/frames_$f.csv) I-frames"; echo "   I-frame positions (s): $(grep I Reports/frames_$f.csv | cut -d, -f1 | paste -sd" ")"; echo "   frame types: $(cut -d, -f2 Reports/frames_$f.csv | sort | uniq -c | paste -sd" ")"; done
+
+== original: 600 frames, 20 I-frames
+   I-frame positions (s): 0.000000 1.000000 2.000000 3.000000 4.000000 5.000000 6.000000 7.000000 8.000000 9.000000 10.000000 11.000000 12.000000 13.000000 14.000000 15.000000 16.000000 17.000000 18.000000 19.000000
+   frame types:     380 B      20 I     200 P
+== edited: 480 frames, 2 I-frames
+   I-frame positions (s): 0.000000 8.333333
+   frame types:     350 B       2 I     128 P

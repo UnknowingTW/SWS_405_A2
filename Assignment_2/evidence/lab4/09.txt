@@ -1,0 +1,8 @@
+# Lab 4 step 09: Rebuild $DATA and strip CR/LF -> FLAG
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab4
+# started: 2026-12-08T01:09:06  duration: 0.1s  exit code: 0
+# $ python3 ../../tools/mft_data.py mftparser.txt Important.txt
+
+resident $DATA bytes : 153
+raw                  : b'i\r\n\r\n\r\nn\r\n\r\n\r\nct\r\n\r\n\r\n\r\nf{1\r\n\r\n\r\n_is\r\n\r\n\r\n_n0t\r\n\r\n\r\n\r\n_EQu4l\r\n\r\n\r\n\r\n_7o_2_bUt\r\n\r\n\r\n\r\n\r\n\r\n\r\n_th1s_d0s3nt\r\n\r\n\r\n\r\n_m4ke\r\n\r\n\r\n_s3n\r\n\r\n\r\n\r\ns3}\r\n\r\nGood work :P'
+CR/LF removed        : inctf{1_is_n0t_EQu4l_7o_2_bUt_th1s_d0s3nt_m4ke_s3ns3}Good work :P

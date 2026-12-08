@@ -1,0 +1,6 @@
+# Lab 2 step 15: Derive password: SHA1 of Lab 1 stage-3 flag (lowercase hex)
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab2
+# started: 2026-12-08T01:10:22  duration: 0.0s  exit code: 0
+# $ echo -n 'flag{w3ll_3rd_stage_was_easy}' | sha1sum
+
+6045dd90029719a039fd2d2ebcca718439dd100a  -

@@ -1,0 +1,6 @@
+# Lab 1 step 15: strings search of mspaint memory for a flag (dead end)
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab1
+# started: 2026-12-08T01:07:53  duration: 11.5s  exit code: 0
+# $ strings -a 2424.dmp | grep -iE 'flag\{|inctf\{' | head; echo "[matches: $(strings -a 2424.dmp | grep -ciE 'flag\{|inctf\{')]"
+
+[matches: 0]

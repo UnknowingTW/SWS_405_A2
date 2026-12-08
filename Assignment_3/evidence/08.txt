@@ -1,0 +1,37 @@
+# Step 08: Embedded metadata with ExifTool
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_3/demo
+# started: 2026-12-08T01:22:21  duration: 0.5s  exit code: 0
+# $ exiftool -a -G1 Working/audio_original.m4a Working/audio_questioned.wav | grep -iE "^=+|Create|Handler|Comment|Software|Encoder|Date|Duration|Sample Rate|Audio Format|Encoding"
+
+======== Working/audio_original.m4a
+[System]        File Modification Date/Time     : 2026:12:07 19:22:21+00:00
+[System]        File Access Date/Time           : 2026:12:07 19:22:21+00:00
+[System]        File Inode Change Date/Time     : 2026:12:07 19:22:21+00:00
+[QuickTime]     Create Date                     : 2026:09:03 10:22:11
+[QuickTime]     Modify Date                     : 2026:09:03 10:22:11
+[QuickTime]     Duration                        : 16.62 s
+[QuickTime]     Preview Duration                : 0 s
+[QuickTime]     Selection Duration              : 0 s
+[QuickTime]     Handler Type                    : Metadata
+[QuickTime]     Handler Vendor ID               : Apple
+[Track1]        Track Create Date               : 2026:09:03 10:22:11
+[Track1]        Track Modify Date               : 2026:09:03 10:22:11
+[Track1]        Track Duration                  : 16.62 s
+[Track1]        Media Create Date               : 2026:09:03 10:22:11
+[Track1]        Media Modify Date               : 2026:09:03 10:22:11
+[Track1]        Media Duration                  : 16.64 s
+[Track1]        Handler Type                    : Audio Track
+[Track1]        Handler Description             : Core Media Audio
+[Track1]        Audio Format                    : mp4a
+[Track1]        Audio Sample Rate               : 48000
+[ItemList]      Comment                         : Recorded on iPhone 15 (Voice Memos)
+======== Working/audio_questioned.wav
+[System]        File Modification Date/Time     : 2026:12:07 19:22:21+00:00
+[System]        File Access Date/Time           : 2026:12:07 19:22:21+00:00
+[System]        File Inode Change Date/Time     : 2026:12:07 19:22:21+00:00
+[RIFF]          Encoding                        : Microsoft PCM
+[RIFF]          Sample Rate                     : 44100
+[RIFF]          Comment                         : Original recording - unedited
+[RIFF]          Date Created                    : 2026:09:03
+[RIFF]          Software                        : Lavf60.16.100
+[Composite]     Duration                        : 7.03 s

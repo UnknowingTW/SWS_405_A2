@@ -1,0 +1,86 @@
+{
+ "01": {
+  "title": "imageinfo - identify the OS profile (32-bit)",
+  "cmd": "volatility -f MemoryDump_Lab3.raw imageinfo",
+  "rc": 0,
+  "started": "2026-12-08T01:05:32",
+  "secs": 39.9
+ },
+ "02": {
+  "title": "pslist - running processes",
+  "cmd": "volatility -f MemoryDump_Lab3.raw --profile=Win7SP1x86_23418 pslist",
+  "rc": 0,
+  "started": "2026-12-08T01:06:12",
+  "secs": 9.5
+ },
+ "03": {
+  "title": "cmdscan / consoles (dead end)",
+  "cmd": "volatility -f MemoryDump_Lab3.raw --profile=Win7SP1x86_23418 cmdscan ; volatility -f MemoryDump_Lab3.raw --profile=Win7SP1x86_23418 consoles",
+  "rc": 0,
+  "started": "2026-12-08T01:06:21",
+  "secs": 19.8
+ },
+ "04": {
+  "title": "cmdline - files opened in notepad",
+  "cmd": "volatility -f MemoryDump_Lab3.raw --profile=Win7SP1x86_23418 cmdline | grep -iA1 notepad",
+  "rc": 0,
+  "started": "2026-12-08T01:06:41",
+  "secs": 9.0
+ },
+ "05": {
+  "title": "filescan - locate script, output and images",
+  "cmd": "volatility -f MemoryDump_Lab3.raw --profile=Win7SP1x86_23418 filescan > filescan.txt; grep -iE 'evilscript|vip\\.txt|\\.jpe?g' filescan.txt | grep -viE 'Windows\\\\|Python27|Program Files'",
+  "rc": 0,
+  "started": "2026-12-08T01:06:50",
+  "secs": 22.7
+ },
+ "06": {
+  "title": "dumpfiles - extract evilscript.py and vip.txt",
+  "cmd": "mkdir -p d && volatility -f MemoryDump_Lab3.raw --profile=Win7SP1x86_23418 dumpfiles -Q 0x000000003de1b5f0,0x000000003e727e50 -D d/ -n && ls d/",
+  "rc": 0,
+  "started": "2026-12-08T01:07:13",
+  "secs": 7.7
+ },
+ "07": {
+  "title": "Read the malicious script",
+  "cmd": "tr -d '\\000' < d/*evilscript.py.py*",
+  "rc": 0,
+  "started": "2026-12-08T01:07:21",
+  "secs": 0.0
+ },
+ "08": {
+  "title": "Read its output (vip.txt)",
+  "cmd": "tr -d '\\000' < d/*vip.txt*; echo",
+  "rc": 0,
+  "started": "2026-12-08T01:07:21",
+  "secs": 0.0
+ },
+ "09": {
+  "title": "Reverse the transformation -> first half",
+  "cmd": "python3 ../../tools/reverse_evilscript.py d/*vip.txt*",
+  "rc": 0,
+  "started": "2026-12-08T01:07:21",
+  "secs": 0.0
+ },
+ "10": {
+  "title": "dumpfiles - extract the out-of-place image suspision1.jpeg",
+  "cmd": "mkdir -p j && volatility -f MemoryDump_Lab3.raw --profile=Win7SP1x86_23418 dumpfiles -Q 0x0000000004f34148 -D j/ && cp j/file.None.*.dat suspision1.jpeg && file suspision1.jpeg",
+  "rc": 0,
+  "started": "2026-12-08T01:07:21",
+  "secs": 8.0
+ },
+ "11": {
+  "title": "steghide with first half as passphrase -> second half",
+  "cmd": "steghide extract -sf suspision1.jpeg -p 'inctf{0n3_h4lf' -xf secret.txt -f && cat secret.txt; echo",
+  "rc": 0,
+  "started": "2026-12-08T01:07:29",
+  "secs": 0.4
+ },
+ "12": {
+  "title": "Join the two halves -> FLAG",
+  "cmd": "echo \"inctf{0n3_h4lf$(cat secret.txt)\"",
+  "rc": 0,
+  "started": "2026-12-08T01:07:29",
+  "secs": 0.0
+ }
+}

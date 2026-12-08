@@ -1,0 +1,18 @@
+# Step 02: Workspace created and evidence unpacked
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_3/demo
+# started: 2026-12-08T01:22:21  duration: 0.0s  exit code: 0
+# $ ls -l Evidence; echo; ls -d */
+
+total 11732
+-rw-r--r-- 1 kp kp   339551 Oct 28 16:52 audio_original.m4a
+-rw-r--r-- 1 kp kp   619632 Oct 28 16:52 audio_questioned.wav
+-rw-r--r-- 1 kp kp      774 Oct 28 16:53 README_case.txt
+-rw-r--r-- 1 kp kp      340 Oct 28 16:53 SHA256SUMS.txt
+-rw-r--r-- 1 kp kp   557691 Oct 28 16:52 video_edited.mp4
+-rw-r--r-- 1 kp kp 10480469 Oct 28 16:52 video_original.mov
+
+Audio/
+Evidence/
+Frames/
+Reports/
+Working/

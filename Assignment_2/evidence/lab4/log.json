@@ -1,0 +1,65 @@
+{
+ "01": {
+  "title": "imageinfo - identify the OS profile",
+  "cmd": "volatility -f MemoryDump_Lab4.raw imageinfo",
+  "rc": 0,
+  "started": "2026-12-08T01:07:29",
+  "secs": 31.1
+ },
+ "02": {
+  "title": "pslist - running processes",
+  "cmd": "volatility -f MemoryDump_Lab4.raw --profile=Win7SP1x64 pslist",
+  "rc": 0,
+  "started": "2026-12-08T01:08:00",
+  "secs": 8.2
+ },
+ "03": {
+  "title": "filescan - files on users' Desktops",
+  "cmd": "volatility -f MemoryDump_Lab4.raw --profile=Win7SP1x64 filescan > filescan.txt; grep -i 'Desktop\\\\' filescan.txt | grep -v desktop.ini",
+  "rc": 0,
+  "started": "2026-12-08T01:08:09",
+  "secs": 12.5
+ },
+ "04": {
+  "title": "dumpfiles - extract galf.jpeg (suspicious image)",
+  "cmd": "mkdir -p g && volatility -f MemoryDump_Lab4.raw --profile=Win7SP1x64 dumpfiles -Q 0x000000003e8ad250 -D g/ && cp g/file.None.*.dat galf.jpeg && file galf.jpeg",
+  "rc": 0,
+  "started": "2026-12-08T01:08:21",
+  "secs": 8.0
+ },
+ "05": {
+  "title": "Steganography check on galf.jpeg (dead end)",
+  "cmd": "exiftool galf.jpeg | grep -iE 'comment|size|type'; steghide extract -sf galf.jpeg -p '' -xf galf_hidden.txt -f; cat galf_hidden.txt; echo",
+  "rc": 0,
+  "started": "2026-12-08T01:08:29",
+  "secs": 0.8
+ },
+ "06": {
+  "title": "dumpfiles - try to extract Important.txt (fails)",
+  "cmd": "mkdir -p t && volatility -f MemoryDump_Lab4.raw --profile=Win7SP1x64 dumpfiles -Q 0x000000003fc398d0 -D t/; echo \"--- files written:\"; ls -l t/",
+  "rc": 0,
+  "started": "2026-12-08T01:08:30",
+  "secs": 8.0
+ },
+ "07": {
+  "title": "mftparser - parse resident MFT records",
+  "cmd": "volatility -f MemoryDump_Lab4.raw --profile=Win7SP1x64 mftparser > mftparser.txt; grep -n \"Important.txt\" mftparser.txt",
+  "rc": 0,
+  "started": "2026-12-08T01:08:38",
+  "secs": 28.4
+ },
+ "08": {
+  "title": "MFT record for Important.txt with resident $DATA",
+  "cmd": "grep -B22 -A20 'SlimShady.Desktop.Important.txt$' mftparser.txt | sed -n '/MFT entry found/,$p'",
+  "rc": 0,
+  "started": "2026-12-08T01:09:06",
+  "secs": 0.0
+ },
+ "09": {
+  "title": "Rebuild $DATA and strip CR/LF -> FLAG",
+  "cmd": "python3 ../../tools/mft_data.py mftparser.txt Important.txt",
+  "rc": 0,
+  "started": "2026-12-08T01:09:06",
+  "secs": 0.1
+ }
+}

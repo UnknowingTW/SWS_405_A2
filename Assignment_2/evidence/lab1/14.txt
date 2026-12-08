@@ -1,0 +1,9 @@
+# Lab 1 step 14: memdump - dump the mspaint.exe process memory
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab1
+# started: 2026-12-08T01:07:42  duration: 10.9s  exit code: 0
+# $ volatility -f MemoryDump_Lab1.raw --profile=Win7SP1x64 memdump -p 2424 -D . && ls -l 2424.dmp
+
+Volatility Foundation Volatility Framework 2.6.1
+************************************************************************
+Writing mspaint.exe [  2424] to 2424.dmp
+-rw-r--r-- 1 kp kp 266465280 Dec  8 01:07 2424.dmp

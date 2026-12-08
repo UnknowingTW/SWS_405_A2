@@ -1,0 +1,11 @@
+# Step 01: Record tool versions
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_3/demo
+# started: 2026-12-08T01:22:20  duration: 0.6s  exit code: 0
+# $ ffmpeg -version | head -1; ffprobe -version | head -1; echo "exiftool $(exiftool -ver)"; sox --version; mediainfo --version | tail -1; uname -sr
+
+ffmpeg version 9.0.2-6+b1 Copyright (c) 2000-2026 the FFmpeg developers
+ffprobe version 9.0.2-6+b1 Copyright (c) 2007-2026 the FFmpeg developers
+exiftool 12.57
+sox:      SoX_ng v14.7.1.2
+MediaInfoLib - v26.10
+Linux 7.2.15+kali-amd64

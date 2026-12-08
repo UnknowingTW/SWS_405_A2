@@ -1,0 +1,7 @@
+# Step 11: Frequency ceiling: energy above 16.5 kHz (MP3 cut-off test)
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_3/demo
+# started: 2026-12-08T01:22:22  duration: 0.0s  exit code: 0
+# $ for f in original questioned; do printf "%-11s " $f; sox Audio/${f}_work.wav -n sinc 16500 stat 2>&1 | grep "RMS     amp"; done
+
+original    RMS     amplitude:     0.000405
+questioned  RMS     amplitude:     0.000004

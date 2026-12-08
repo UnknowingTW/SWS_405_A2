@@ -1,0 +1,11 @@
+# Step 06: First-pass screen: speech/silence timeline of both recordings
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_3/demo
+# started: 2026-12-08T01:22:21  duration: 0.2s  exit code: 0
+# $ for f in Working/audio_original.m4a Working/audio_questioned.wav; do echo "== $f"; ffmpeg -hide_banner -nostats -i $f -af silencedetect=noise=-35dB:d=0.25 -f null - 2>&1 | grep -oE "silence_(start|end): [0-9.]+" | paste -sd" " | fold -w 140; done
+
+== Working/audio_original.m4a
+silence_start: 0 silence_end: 0.815604 silence_start: 1.779667 silence_end: 2.213104 silence_start: 4.183167 silence_end: 4.603896 silence_s
+tart: 5.984687 silence_end: 7.098312 silence_start: 9.265896 silence_end: 10.489229 silence_start: 12.886 silence_end: 13.303083 silence_sta
+rt: 15.162792 silence_end: 16.617
+== Working/audio_questioned.wav
+silence_start: 0 silence_end: 0.815601 silence_start: 1.77966 silence_end: 2.213265 silence_start: 4.183175 silence_end: 4.441338

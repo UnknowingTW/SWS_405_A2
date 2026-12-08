@@ -1,0 +1,12 @@
+# Step 21: Extract soundtracks and analyse sound events
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_3/demo
+# started: 2026-12-08T01:24:56  duration: 3.6s  exit code: 0
+# $ ffmpeg -hide_banner -loglevel error -y -i Working/video_original.mov -vn -acodec pcm_s16le Audio/video_original_audio.wav && ffmpeg -hide_banner -loglevel error -y -i Working/video_edited.mp4 -vn -acodec pcm_s16le Audio/video_edited_audio.wav && sox Audio/video_original_audio.wav -n spectrogram -x 1000 -z 80 -t "video_original soundtrack" -o Reports/events_original.png && sox Audio/video_edited_audio.wav -n spectrogram -x 800 -z 80 -t "video_edited soundtrack" -o Reports/events_edited.png && for f in original edited; do echo "== $f: card-reader beep band (1.7-1.9 kHz), 0.25 s windows above -45 dBFS:"; for t in $(seq 0 0.25 19.75); do r=$(sox Audio/video_${f}_audio.wav -n trim $t 0.25 sinc 1700-1900 stat 2>&1 | awk '/RMS     amp/{print $3}'); [ -n "$r" ] && python3 -c "import math,sys;r=float(sys.argv[1]);t=sys.argv[2];print(f'   {t:>5} s  {20*math.log10(max(r,1e-9)):6.1f} dBFS') if r>0.0056 else None" $r $t; done; done
+
+== original: card-reader beep band (1.7-1.9 kHz), 0.25 s windows above -45 dBFS:
+    0.50 s   -43.7 dBFS
+   10.00 s   -29.2 dBFS
+   10.25 s   -23.6 dBFS
+   10.50 s   -25.0 dBFS
+== edited: card-reader beep band (1.7-1.9 kHz), 0.25 s windows above -45 dBFS:
+    0.50 s   -43.7 dBFS

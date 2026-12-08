@@ -1,0 +1,9 @@
+# Step 13: Mains hum (ENF): 0-500 Hz spectrogram and 50 Hz level
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_3/demo
+# started: 2026-12-08T01:22:22  duration: 0.3s  exit code: 0
+# $ sox Audio/questioned_work.wav -n remix 1 sinc 20-400 gain -n rate 1k spectrogram -X 100 -y 257 -z 85 -t "questioned 0-500 Hz" -o Reports/hum_questioned.png && sox Audio/original_work.wav -n remix 1 sinc 20-400 gain -n rate 1k spectrogram -X 100 -y 257 -z 85 -t "original 0-500 Hz" -o Reports/hum_original.png && for f in original questioned; do for w in "0.1 0.6" "6.2 0.7"; do set -- $w; printf "%-11s 45-55 Hz band, %3s s +%s s: " $f $1 $2; sox Audio/${f}_work.wav -n trim $1 $2 sinc 45-55 stat 2>&1 | grep "RMS     amp"; done; done
+
+original    45-55 Hz band, 0.1 s +0.6 s: RMS     amplitude:     0.000137
+original    45-55 Hz band, 6.2 s +0.7 s: RMS     amplitude:     0.000142
+questioned  45-55 Hz band, 0.1 s +0.6 s: RMS     amplitude:     0.000132
+questioned  45-55 Hz band, 6.2 s +0.7 s: RMS     amplitude:     0.000382

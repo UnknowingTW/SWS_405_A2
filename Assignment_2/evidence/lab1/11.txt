@@ -1,0 +1,15 @@
+# Lab 1 step 11: Try to open the archive (no password)
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab1
+# started: 2026-12-08T01:07:31  duration: 0.4s  exit code: 11
+# $ unrar x -p- -y Important.rar
+
+
+UNRAR 6.21 freeware      Copyright (c) 1993-2023 Alexander Roshal
+
+Password is NTLM hash(in uppercase) of Alissa's account passwd.
+
+
+Extracting from Important.rar
+
+Total errors: 1
+Incorrect password for flag3.png

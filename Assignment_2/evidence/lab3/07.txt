@@ -1,0 +1,30 @@
+# Lab 3 step 07: Read the malicious script
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab3
+# started: 2026-12-08T01:07:21  duration: 0.0s  exit code: 0
+# $ tr -d '\000' < d/*evilscript.py.py*
+
+import sys
+import string
+
+def xor(s):
+
+	a = ''.join(chr(ord(i)^3) for i in s)
+	return a
+
+
+def encoder(x):
+	
+	return x.encode("base64")
+
+
+if __name__ == "__main__":
+
+	f = open("C:\\Users\\hello\\Desktop\\vip.txt", "w")
+
+	arr = sys.argv[1]
+
+	arr = encoder(xor(arr))
+
+	f.write(arr)
+
+	f.close()

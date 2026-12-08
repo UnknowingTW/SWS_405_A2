@@ -1,0 +1,6 @@
+# Lab 1 step 17: First render attempt at the first candidate block (wrapped/misaligned)
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab1
+# started: 2026-12-08T01:10:39  duration: 0.1s  exit code: 0
+# $ python3 ../../tools/render_canvas.py 2424.dmp 0x5d0000 615 700 mspaint_try1.png
+
+rendered 615x700 px from offset 0x5d0000 -> mspaint_try1.png (flipped, 2x)

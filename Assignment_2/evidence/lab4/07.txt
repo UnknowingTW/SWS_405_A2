@@ -1,0 +1,7 @@
+# Lab 4 step 07: mftparser - parse resident MFT records
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab4
+# started: 2026-12-08T01:08:38  duration: 28.4s  exit code: 0
+# $ volatility -f MemoryDump_Lab4.raw --profile=Win7SP1x64 mftparser > mftparser.txt; grep -n "Important.txt" mftparser.txt
+
+Volatility Foundation Volatility Framework 2.6.1
+164456:2019-06-27 13:14:13 UTC+0000 2019-06-27 13:14:13 UTC+0000   2019-06-27 13:14:13 UTC+0000   2019-06-27 13:14:13 UTC+0000   Users\SlimShady\Desktop\Important.txt

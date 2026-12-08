@@ -1,0 +1,9 @@
+# Lab 1 step 09: filescan - locate Important.rar
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab1
+# started: 2026-12-08T01:07:09  duration: 13.6s  exit code: 0
+# $ volatility -f MemoryDump_Lab1.raw --profile=Win7SP1x64 filescan > filescan.txt; grep -i important filescan.txt
+
+Volatility Foundation Volatility Framework 2.6.1
+0x000000003fa3ebc0      1      0 R--r-- \Device\HarddiskVolume2\Users\Alissa Simpson\Documents\Important.rar
+0x000000003fac3bc0      1      0 R--r-- \Device\HarddiskVolume2\Users\Alissa Simpson\Documents\Important.rar
+0x000000003fb48bc0      1      0 R--r-- \Device\HarddiskVolume2\Users\Alissa Simpson\Documents\Important.rar

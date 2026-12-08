@@ -1,0 +1,6 @@
+# Lab 1 step 18: Re-render aligned to a row start (x-offset 150 px, 480 rows in) -> FLAG 3
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab1
+# started: 2026-12-08T01:10:39  duration: 0.1s  exit code: 0
+# $ python3 ../../tools/render_canvas.py 2424.dmp 0x6c06d8 615 300 mspaint_canvas.png
+
+rendered 615x300 px from offset 0x6c06d8 -> mspaint_canvas.png (flipped, 2x)

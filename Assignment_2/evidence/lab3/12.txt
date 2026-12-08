@@ -1,0 +1,6 @@
+# Lab 3 step 12: Join the two halves -> FLAG
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab3
+# started: 2026-12-08T01:07:29  duration: 0.0s  exit code: 0
+# $ echo "inctf{0n3_h4lf$(cat secret.txt)"
+
+inctf{0n3_h4lf_1s_n0t_3n0ugh}

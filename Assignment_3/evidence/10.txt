@@ -1,0 +1,7 @@
+# Step 10: Full-band spectrograms of both recordings
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_3/demo
+# started: 2026-12-08T01:22:22  duration: 0.2s  exit code: 0
+# $ sox Audio/original_work.wav -n spectrogram -x 1000 -z 90 -t "audio_original" -o Reports/spec_original.png && sox Audio/questioned_work.wav -n spectrogram -x 1000 -z 90 -t "audio_questioned" -o Reports/spec_questioned.png && ls -l Reports/spec_*.png
+
+-rw-rw-r-- 1 kp kp 408015 Dec  8 01:22 Reports/spec_original.png
+-rw-rw-r-- 1 kp kp 330052 Dec  8 01:22 Reports/spec_questioned.png

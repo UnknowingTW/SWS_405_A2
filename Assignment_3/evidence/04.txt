@@ -1,0 +1,13 @@
+# Step 04: Make working copies and confirm they match
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_3/demo
+# started: 2026-12-08T01:22:21  duration: 0.0s  exit code: 0
+# $ cp Evidence/audio_* Evidence/video_* Working/ && sha256sum Evidence/audio_* Evidence/video_* Working/*
+
+c5cbb2da56248b40cb5d9d53ed1eee07ff94dfb4854d148ad16cd24552bd2ce7  Evidence/audio_original.m4a
+b92450ae1a9966d7cf30f933807d1c23ea73f099d8b9af589a5270694956de15  Evidence/audio_questioned.wav
+1c8d234b70bffeb9582df6a40d7db5d990df8ba5fb92b5907c0a12dbca2841e4  Evidence/video_edited.mp4
+33b9b42ba3e14bc1052b00b73b3bb5f8e4a2d72a631d3f2f7fc29b18d8ad00b2  Evidence/video_original.mov
+c5cbb2da56248b40cb5d9d53ed1eee07ff94dfb4854d148ad16cd24552bd2ce7  Working/audio_original.m4a
+b92450ae1a9966d7cf30f933807d1c23ea73f099d8b9af589a5270694956de15  Working/audio_questioned.wav
+1c8d234b70bffeb9582df6a40d7db5d990df8ba5fb92b5907c0a12dbca2841e4  Working/video_edited.mp4
+33b9b42ba3e14bc1052b00b73b3bb5f8e4a2d72a631d3f2f7fc29b18d8ad00b2  Working/video_original.mov

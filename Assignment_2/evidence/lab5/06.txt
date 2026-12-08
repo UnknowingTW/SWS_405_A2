@@ -1,0 +1,13 @@
+# Lab 5 step 06: Try to open the archive (password required)
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab5
+# started: 2026-12-08T01:10:16  duration: 0.4s  exit code: 11
+# $ unrar x -p- -y SW1wb3J0YW50.rar
+
+
+UNRAR 6.21 freeware      Copyright (c) 1993-2023 Alexander Roshal
+
+
+Extracting from SW1wb3J0YW50.rar
+
+Incorrect password for Stage2.png
+Total errors: 1

@@ -1,0 +1,16 @@
+# Lab 1 step 13: Unlock Important.rar with UPPERCASE NTLM hash -> FLAG 2
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab1
+# started: 2026-12-08T01:07:42  duration: 0.4s  exit code: 0
+# $ unrar x -y -pF4FF64C8BAAC57D22F22EDC681055BA6 Important.rar && file flag3.png
+
+
+UNRAR 6.21 freeware      Copyright (c) 1993-2023 Alexander Roshal
+
+Password is NTLM hash(in uppercase) of Alissa's account passwd.
+
+
+Extracting from Important.rar
+
+Extracting  flag3.png                                                    100%  OK 
+All OK
+flag3.png: PNG image data, 500 x 500, 8-bit/color RGBA, non-interlaced

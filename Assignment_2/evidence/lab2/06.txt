@@ -1,0 +1,12 @@
+# Lab 2 step 06: cmdline - KeePass opened Hidden.kdbx
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab2
+# started: 2026-12-08T01:09:20  duration: 8.9s  exit code: 0
+# $ volatility -f MemoryDump_Lab2.raw --profile=Win7SP1x64 cmdline -p 3008,3260
+
+Volatility Foundation Volatility Framework 2.6.1
+************************************************************************
+KeePass.exe pid:   3008
+Command line : "C:\Program Files (x86)\KeePass Password Safe 2\KeePass.exe" "C:\Users\SmartNet\Secrets\Hidden.kdbx"
+************************************************************************
+notepad.exe pid:   3260
+Command line : "C:\Windows\system32\NOTEPAD.EXE" C:\Users\SmartNet\Secrets\Hidden.kdbx

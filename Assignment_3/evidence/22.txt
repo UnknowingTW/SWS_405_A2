@@ -1,0 +1,10 @@
+# Step 22: Verify the evidence hashes again (end of examination)
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_3/demo
+# started: 2026-12-08T01:27:27  duration: 0.0s  exit code: 0
+# $ cd Evidence && sha256sum -c SHA256SUMS.txt && date "+checked at %Y-%m-%d %H:%M:%S"
+
+audio_original.m4a: OK
+audio_questioned.wav: OK
+video_edited.mp4: OK
+video_original.mov: OK
+checked at 2026-12-08 01:27:27

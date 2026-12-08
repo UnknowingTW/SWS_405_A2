@@ -1,0 +1,9 @@
+# Lab 5 step 05: dumpfiles - extract SW1wb3J0YW50.rar
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab5
+# started: 2026-12-08T01:10:08  duration: 8.0s  exit code: 0
+# $ mkdir -p r && volatility -f MemoryDump_Lab5.raw --profile=Win7SP1x64 dumpfiles -Q 0x000000003eed56f0 -D r/ && cp r/file.None.*.dat SW1wb3J0YW50.rar && file SW1wb3J0YW50.rar; echo -n SW1wb3J0YW50 | base64 -d; echo
+
+Volatility Foundation Volatility Framework 2.6.1
+DataSectionObject 0x3eed56f0   None   \Device\HarddiskVolume2\Users\SmartNet\Documents\SW1wb3J0YW50.rar
+SW1wb3J0YW50.rar: RAR archive data, v5
+Important

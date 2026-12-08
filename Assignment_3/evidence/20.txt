@@ -1,0 +1,12 @@
+# Step 20: Extract frames and locate the cut
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_3/demo
+# started: 2026-12-08T01:25:26  duration: 1.4s  exit code: 0
+# $ rm -f Frames/edited_*.png; ffmpeg -hide_banner -loglevel error -i Working/video_edited.mp4 -vf fps=1 Frames/edited_%04d.png && ls Frames | wc -l && ffmpeg -hide_banner -loglevel error -y -i Working/video_edited.mp4 -vf "select='between(n,269,270)',scale=640:-1,tile=2x1" -frames:v 1 Reports/cut_frames.png && ffmpeg -hide_banner -loglevel error -y -i Working/video_original.mov -vf "select='between(n,269,390)*not(mod(n-270,24))',scale=320:-1,tile=3x2" -frames:v 1 Reports/removed_frames_original.png && echo "largest frame-to-frame scene-change scores in video_edited.mp4:"; ffmpeg -hide_banner -i Working/video_edited.mp4 -vf "select='gte(scene,0)',metadata=print:key=lavfi.scene_score" -f null - 2>&1 | grep -oE "pts_time:[0-9.]+|scene_score=[0-9.]+" | paste - - | sort -t= -k2 -rn | head -3; ls -l Reports/cut_frames.png Reports/removed_frames_original.png
+
+16
+largest frame-to-frame scene-change scores in video_edited.mp4:
+pts_time:9	scene_score=0.031471
+pts_time:8.333333	scene_score=0.007650
+pts_time:8.366667	scene_score=0.004425
+-rw-rw-r-- 1 kp kp 123551 Dec  8 01:25 Reports/cut_frames.png
+-rw-rw-r-- 1 kp kp 232085 Dec  8 01:25 Reports/removed_frames_original.png

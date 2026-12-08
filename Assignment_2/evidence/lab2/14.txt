@@ -1,0 +1,8 @@
+# Lab 2 step 14: Downloaded MEGA file - read the zip comment
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab2
+# started: 2026-12-08T01:10:22  duration: 0.0s  exit code: 0
+# $ ls -l Important.zip; unzip -z Important.zip
+
+-rw-r--r-- 1 kp kp 57457 Oct 12 01:17 Important.zip
+Archive:  Important.zip
+Password is SHA1(stage-3-FLAG) from Lab-1. Password is in lowercase.

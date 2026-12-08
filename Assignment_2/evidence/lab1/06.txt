@@ -1,0 +1,6 @@
+# Lab 1 step 06: Decode the base64 string -> FLAG 1
+# cwd: /home/kp/Desktop/TW-assignments/Assignment_2/work/lab1
+# started: 2026-12-08T01:06:52  duration: 0.0s  exit code: 0
+# $ echo ZmxhZ3t0aDFzXzFzX3RoM18xc3Rfc3Q0ZzMhIX0= | base64 -d; echo
+
+flag{th1s_1s_th3_1st_st4g3!!}
